@@ -10,25 +10,25 @@
     var style = document.createElement('style');
     style.id = 'site-header-styles';
     style.textContent = [
-      "#site-header{position:fixed;top:0;left:0;right:0;z-index:50;padding:24px 48px;pointer-events:none;display:flex;justify-content:space-between;align-items:center;background:#ffffff;font-family:'Onest',system-ui,sans-serif;}",
+      "#site-header{position:fixed;top:0;left:0;right:0;z-index:50;padding:24px 48px;pointer-events:none;display:flex;justify-content:space-between;align-items:center;background:#F3F3F1;font-family:'Onest',system-ui,sans-serif;}",
       "#site-header .hdr-side{pointer-events:auto;display:flex;align-items:center;gap:24px;}",
-      "#site-header a{font-size:16px;font-weight:500;color:#040002;text-decoration:none;transition:color 200ms ease;}",
-      "#site-header .hdr-nav a:hover,#site-header .hdr-back:hover{color:#1E35FF;}",
-      "#site-header .cta-pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border:none;border-radius:9999px;font-size:16px;font-weight:500;color:#ffffff;background:#040002;transition:background 200ms ease,color 200ms ease;}",
-      "#site-header .cta-pill:hover{background:#1E35FF;color:#ffffff;}",
+      "#site-header a{font-size:16px;font-weight:500;color:#1D1D1B;text-decoration:none;transition:color 200ms ease;}",
+      "#site-header .hdr-nav a:hover,#site-header .hdr-back:hover{color:#9D8CFF;}",
+      "#site-header .cta-pill{display:inline-flex;align-items:center;justify-content:center;height:48px;padding:0 32px;border:none;border-radius:9999px;font-size:16px;font-weight:500;color:#F3F3F1;background:#1D1D1B;transition:background 200ms ease,color 200ms ease;}",
+      "#site-header .cta-pill:hover{background:#9D8CFF;color:#1D1D1B;}",
       "#mobile-menu-btn{display:none;width:40px;height:40px;flex-shrink:0;flex-direction:column;align-items:center;justify-content:center;gap:6px;background:transparent;border:none;padding:0;cursor:pointer;}",
-      "#mobile-menu-btn .burger-line{display:block;width:24px;height:2.5px;background:#040002;border-radius:2px;transform-origin:center;transition:transform 350ms cubic-bezier(.65,0,.35,1),opacity 200ms ease;}",
+      "#mobile-menu-btn .burger-line{display:block;width:24px;height:2.5px;background:#1D1D1B;border-radius:2px;transform-origin:center;transition:transform 350ms cubic-bezier(.65,0,.35,1),opacity 200ms ease;}",
       "#mobile-menu-btn.open .burger-line:nth-child(1){transform:translateY(8.5px) rotate(45deg);}",
       "#mobile-menu-btn.open .burger-line:nth-child(2){opacity:0;transform:scaleX(.4);}",
       "#mobile-menu-btn.open .burger-line:nth-child(3){transform:translateY(-8.5px) rotate(-45deg);}",
-      "#mobile-menu{position:fixed;inset:0;background:#ffffff;z-index:60;display:flex;flex-direction:column;padding:100px 24px 32px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 320ms ease,visibility 320ms;}",
+      "#mobile-menu{position:fixed;inset:0;background:#F3F3F1;z-index:60;display:flex;flex-direction:column;padding:100px 24px 32px;opacity:0;visibility:hidden;pointer-events:none;transition:opacity 320ms ease,visibility 320ms;}",
       "#mobile-menu.open{opacity:1;visibility:visible;pointer-events:auto;}",
-      "#mobile-menu a{font-family:'Onest',system-ui,sans-serif;font-size:32px;font-weight:500;color:#040002;text-decoration:none;padding:16px 0;letter-spacing:-.01em;transition:color 200ms ease;}",
-      "#mobile-menu a:hover{color:#1E35FF;}",
+      "#mobile-menu a{font-family:'Onest',system-ui,sans-serif;font-size:32px;font-weight:500;color:#1D1D1B;text-decoration:none;padding:16px 0;letter-spacing:-.01em;transition:color 200ms ease;}",
+      "#mobile-menu a:hover{color:#9D8CFF;}",
       "#site-header .hdr-email,#mobile-menu .hdr-email{display:inline-flex;align-items:center;gap:.28em;}",
       "#site-header .hdr-email svg,#mobile-menu .hdr-email svg{width:.78em;height:.78em;flex-shrink:0;}",
-      "#site-header .hdr-back-icon{display:none;width:40px;height:40px;flex-shrink:0;align-items:center;justify-content:center;color:#040002;}",
-      "#site-header .hdr-back-icon:hover{color:#1E35FF;}",
+      "#site-header .hdr-back-icon{display:none;width:40px;height:40px;flex-shrink:0;align-items:center;justify-content:center;color:#1D1D1B;}",
+      "#site-header .hdr-back-icon:hover{color:#9D8CFF;}",
       "@media(max-width:768px){#site-header{padding:14px 16px;z-index:70;}#site-header .hdr-nav{display:none;}#site-header .cta-pill{height:40px;padding:0 20px;font-size:14px;}#mobile-menu-btn{display:flex;}}",
       // Case pages get the same mobile header as home: icon on the left, CTA stretched.
       // The arrow replaces the burger; the desktop '← Back' text link steps aside.
@@ -110,3 +110,4 @@
     });
   }
 })();
+

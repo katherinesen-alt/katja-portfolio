@@ -19,7 +19,7 @@ string on a local path (`ds-cover.png?v=2`), and folder names with spaces
     index.html          Home: hero, throwable tag pills, selected work, brand marquee
     case-*.html         One file per case study, each with its own inline styles
     header.js           Shared header, injected into every page
-    fonts.css           Font faces (Fraunces for display, Onest for body)
+    fonts.css           Font faces (Onest, Caveat for one hint)
     sync-titles.py      Copies each case page <h1> into its own <title> and into its card
     case studies/       Images and video per case
     logos/              Client logos for the brand marquee
@@ -40,8 +40,6 @@ The work grid is two cards per row at every width above 640px.
 
 Two cards are commented out in `index.html` rather than deleted:
 
-    case-ecommerce.html     A full e-commerce experience for a platform with verified products.
-    case-spaceit-web.html   Spaceit website redesign.
 
 Both case pages are still there and still open if you link to them directly.
 To show a card again, delete the two comment markers around it.

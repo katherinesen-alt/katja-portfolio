@@ -9,7 +9,7 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
-    body { font-family: 'Onest', system-ui, sans-serif; background: #ffffff; color: #040002; }
+    body { font-family: 'Onest', system-ui, sans-serif; background: #F3F3F1; color: #1D1D1B; }
 
     .case { max-width: 1080px; margin: 0 auto; padding: 0 48px 80px; }
 
@@ -17,10 +17,10 @@
     .case-header { padding-top: 136px; padding-bottom: 0; }
     .case-hero-text {
       font-size: clamp(32px, 4.5vw, 52px);
-      font-weight: 700;
+      font-weight: 900;
       letter-spacing: -0.025em;
       line-height: 1.15;
-      color: #040002;
+      color: #1D1D1B;
       max-width: 900px;
     }
 
@@ -28,14 +28,14 @@
     .case-meta-row { display: flex; flex-direction: column; gap: 0; margin-top: 32px; }
     .case-meta-item { display: flex; align-items: baseline; gap: 16px; padding: 10px 0; }
     .case-meta-label { font-size: 13px; font-weight: 400; color: #999; width: 140px; flex-shrink: 0; }
-    .case-meta-value { font-size: 13px; font-weight: 400; line-height: 1.6; color: #040002; }
+    .case-meta-value { font-size: 13px; font-weight: 400; line-height: 1.6; color: #1D1D1B; }
     .case-meta-value a {
       color: inherit;
       text-decoration: none;
       border-bottom: 1px solid #ccc;
       transition: color 200ms ease, border-color 200ms ease;
     }
-    .case-meta-value a:hover { color: #1E35FF; border-color: #1E35FF; }
+    .case-meta-value a:hover { color: #9D8CFF; border-color: #9D8CFF; }
 
     /* Media */
     .case-img { width: 100%; margin-top: 64px; }
@@ -52,7 +52,7 @@
     .case-compare-title {
       font-size: 18px;
       font-weight: 700;
-      color: #040002;
+      color: #1D1D1B;
     }
     .case-compare-subtitle {
       font-size: 14px;
@@ -69,7 +69,7 @@
       font-size: 18px;
       font-weight: 400;
       line-height: 1.5;
-      color: #040002;
+      color: #1D1D1B;
     }
     .case-compare-list li + li { margin-top: 16px; }
     .case-section .case-img { margin-top: 32px; }
@@ -90,32 +90,32 @@
     /* Lead */
     .case-statement {
       font-size: 24px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
-      color: #040002;
+      color: #1D1D1B;
       margin-top: 64px;
       max-width: 720px;
     }
 
     /* At a glance block: H2 + H3 hierarchy, matching the Spaceit MCS case */
     .case-h2 {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: 'Onest', system-ui, sans-serif;
       font-size: 24px;
       font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.2;
-      color: #040002;
+      color: #1D1D1B;
       max-width: 720px;
       margin-bottom: 20px;
     }
     .case-h3 {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: 'Onest', system-ui, sans-serif;
       font-size: 18px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.015em;
       line-height: 1.3;
-      color: #040002;
+      color: #1D1D1B;
       max-width: 720px;
       margin-bottom: 10px;
     }
@@ -134,10 +134,10 @@
     .case-statement + .case-section-body { margin-top: 20px; }
     .case-section-heading {
       font-size: 24px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
-      color: #040002;
+      color: #1D1D1B;
       margin-top: 48px;
       margin-bottom: 24px;
       max-width: 720px;
@@ -147,7 +147,7 @@
       font-size: 16px;
       font-weight: 300;
       line-height: 1.65;
-      color: #444;
+      color: #1D1D1B;
       max-width: 720px;
     }
     .case-section-body + .case-section-body { margin-top: 24px; }
@@ -155,9 +155,9 @@
     .case-quote {
       font-size: 16px;
       font-weight: 400;
-      font-style: italic;
+      font-style: normal;
       line-height: 1.6;
-      color: #444;
+      color: #1D1D1B;
       border-left: 2px solid #1E35FF;
       padding-left: 20px;
       margin-top: 24px;
@@ -172,14 +172,14 @@
       font-size: 16px;
       font-weight: 300;
       line-height: 1.65;
-      color: #444;
+      color: #1D1D1B;
     }
     .case-list li + li { margin-top: 8px; }
     .case-list li::before { content: "\2022"; position: absolute; left: 0; color: #999; }
     .case-list-plain li { padding-left: 0; }
     .case-list-plain li::before { content: none; }
     #every-page-line + .case-list-plain { margin-top: 10px; }
-    .case-section-body strong, .case-list li strong { font-weight: 600; color: #040002; }
+    .case-section-body strong, .case-list li strong { font-weight: 600; color: #1D1D1B; }
     .case-list + .case-section-body { margin-top: 24px; }
 
     .case-list-numbered { counter-reset: stage; }
@@ -264,7 +264,6 @@
     </div>
 
     <div class="case-section">
-      <h2 class="case-h2">At a glance</h2>
       <p class="case-section-body">Terena is a private specialist medical clinic in Estonia. The project replaced a standard brochure site with a new digital product structured around the clinic’s actual services, specialists and locations. The new product needed to support the clinic as it grew, while also preparing the patient journey for future integration with an external booking system.</p>
     </div>
 

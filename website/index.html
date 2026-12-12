@@ -10,17 +10,17 @@
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
     html { -webkit-font-smoothing: antialiased; scroll-behavior: smooth; }
 
-    /* Small / UI text: Onest. Large / display text: Fraunces. */
-    body { font-family: 'Onest', system-ui, sans-serif; background: #ffffff; color: #040002; overflow-x: hidden; }
+    /* All text: Onest. Headings: Onest Black 900, subheadings Bold 700. */
+    body { font-family: 'Onest', system-ui, sans-serif; background: #F3F3F1; color: #1D1D1B; overflow-x: hidden; }
     h1, h2, h3, h4,
     .hero-typing, .headline, .ways-intro, .way-card-title, .section-title {
-      font-family: 'Fraunces', Georgia, serif;
+      font-family: 'Onest', system-ui, sans-serif;
     }
 
     /* ── Color system ────────────────────────────────── */
     :root {
       --accent: #1E35FF;
-      --black: #040002;
+      --black: #1D1D1B;
       --white: #ffffff;
     }
 
@@ -37,17 +37,17 @@
 
     .hero-typing {
       font-size: clamp(48px, 8vw, 120px);
-      font-weight: 800;
+      font-weight: 900;
       line-height: 1.1;
       letter-spacing: -0.03em;
-      color: #040002;
+      color: #1D1D1B;
     }
 
     .cursor {
       display: inline-block;
       width: 3px;
       height: 0.85em;
-      background: #040002;
+      background: #1D1D1B;
       margin-left: 4px;
       vertical-align: baseline;
       position: relative;
@@ -63,7 +63,7 @@
     .hero-sub {
       font-size: 16px;
       font-weight: 300;
-      color: #040002;
+      color: #1D1D1B;
       margin-top: 32px;
       letter-spacing: 0.01em;
       max-width: 650px;
@@ -102,7 +102,7 @@
       font-weight: 600;
       font-size: 26px;
       line-height: 1.25;
-      color: #1E35FF;
+      color: #1D1D1B;
       transform: rotate(-3deg);
       text-align: right;
       white-space: nowrap;
@@ -112,7 +112,7 @@
       font-weight: 600;
       font-size: 24px;
       line-height: 1;
-      color: #1E35FF;
+      color: #1D1D1B;
       margin-top: 8px;
       margin-right: 6px;
       transform: rotate(-6deg);
@@ -133,20 +133,28 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      height: 64px;
-      padding: 0 30px;
+      height: 70px;
+      padding: 0 33px;
       border-radius: 9999px;
       overflow: hidden;
       cursor: grab;
       user-select: none;
       white-space: nowrap;
       transform-origin: center center;
-      color: #ffffff;
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: 0.02em;
-      background: #1E35FF;
+      font-family: 'Onest', system-ui, sans-serif;
+      color: #1D1D1B;
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      background: #FFFFFF;
     }
+    .tag-orange { background: #FF5A3C; color: #1D1D1B; }
+    .tag-green  { background: #5AC466; color: #1D1D1B; }
+    .tag-purple { background: #9D8CFF; color: #1D1D1B; }
+    .tag-yellow { background: #FFC400; color: #1D1D1B; }
+    .tag-black  { background: #1D1D1B; color: #F3F3F1; }
+    .tag-white  { background: #FFFFFF; color: #1D1D1B; }
 
     .tag:active { cursor: grabbing; }
 
@@ -156,7 +164,7 @@
     }
 
     .project-card p { transition: color 200ms ease; }
-    .project-card:hover p { color: #1E35FF !important; }
+    .project-card:hover p { color: #9D8CFF !important; }
 
     /* CTA pill button — desktop default height */
     .cta-pill { height: 48px; }
@@ -167,10 +175,10 @@
     .ways-head { margin-bottom: 48px; max-width: 720px; }
     .ways-intro {
       font-size: 24px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
-      color: #040002;
+      color: #1D1D1B;
       margin: 0;
     }
     .ways-grid {
@@ -187,17 +195,17 @@
     }
     .way-card-title {
       font-size: 24px;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.02em;
       line-height: 1.25;
       margin: 0 0 16px;
-      color: #040002;
+      color: #1D1D1B;
     }
     .way-card-tagline {
       font-size: 16px;
       font-weight: 300;
       line-height: 1.6;
-      color: #444;
+      color: #1D1D1B;
       margin: 0 0 32px;
     }
     .way-card-tags {
@@ -227,12 +235,12 @@
       border-radius: 9999px;
       font-size: 16px;
       font-weight: 500;
-      color: #ffffff;
+      color: #F3F3F1;
       text-decoration: none;
-      background: #040002;
+      background: #1D1D1B;
       transition: background 200ms ease, color 200ms ease;
     }
-    .way-card-btn:hover { background: #1E35FF; color: #040002; }
+    .way-card-btn:hover { background: #9D8CFF; color: #1D1D1B; }
 
     /* ── Mobile menu (burger + overlay) ──────── */
     #mobile-menu-btn {
@@ -253,7 +261,7 @@
       display: block;
       width: 24px;
       height: 2.5px;
-      background: #040002;
+      background: #1D1D1B;
       border-radius: 2px;
       transform-origin: center;
       transition: transform 350ms cubic-bezier(0.65, 0, 0.35, 1),
@@ -273,7 +281,7 @@
     #mobile-menu {
       position: fixed;
       inset: 0;
-      background: #ffffff;
+      background: #F3F3F1;
       z-index: 60;
       display: flex;
       flex-direction: column;
@@ -291,7 +299,7 @@
     .mobile-menu-link {
       font-size: 32px;
       font-weight: 500;
-      color: #040002;
+      color: #1D1D1B;
       text-decoration: none;
       padding: 16px 0;
       letter-spacing: -0.01em;
@@ -308,7 +316,7 @@
     #mobile-menu.open .mobile-menu-link:nth-of-type(1) { transition-delay: 120ms; }
     #mobile-menu.open .mobile-menu-link:nth-of-type(2) { transition-delay: 180ms; }
     #mobile-menu.open .mobile-menu-link:nth-of-type(3) { transition-delay: 240ms; }
-    .mobile-menu-link:hover { color: #1E35FF; }
+    .mobile-menu-link:hover { color: #9D8CFF; }
 
     /* ── Mobile ────────────────────────────────── */
     @media (max-width: 768px) {
@@ -402,13 +410,13 @@
       margin: 22px 0 10px;
     }
     .work-card .headline {
-      font-size: clamp(18px, 1.35vw, 22px); font-weight: 500; letter-spacing: -0.01em;
-      line-height: 1.3; margin: 0; color: #040002; transition: color 200ms ease;
+      font-size: 28px; font-weight: 700; letter-spacing: -0.01em;
+      line-height: 1.3; margin: 0; color: #1D1D1B; transition: color 200ms ease;
     }
-    .work-card:hover .headline { color: #1E35FF; }
+    .work-card:hover .headline { color: #5E5E5A; }
 
     /* Brand marquee: single auto-scrolling row, white logos on black */
-    #selected-brands { background: #040002; }
+    #selected-brands { background: #1D1D1B; }
     .brands-marquee { overflow: hidden; width: 100%; }
     .brands-track {
       display: flex; width: max-content;
@@ -443,18 +451,20 @@
       <h1 class="hero-typing">
         <span class="static-text">I'm </span><span id="typed"></span><span class="cursor"></span>
       </h1>
-      <p class="hero-sub">I design digital products from research and product structure to clear web and mobile experiences.</p>
+      <p class="hero-sub">Give me a complicated product and I’ll happily spend hours figuring out how it works. I’ve designed products for people operating satellites, people who are deaf or hard of hearing, and people struggling to plan their day.</p>
+      <p class="hero-sub" style="margin-top:16px;">I care as much about how a product behaves as how it looks. Curious about new technologies, I now use AI to build interfaces directly in code and explore what’s possible.</p>
     </div>
   </section>
 
   <!-- Tags layer — covers entire page -->
   <div id="tags-layer" style="position:fixed; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:5;">
-    <div class="tag" style="pointer-events:auto;">Design Systems</div>
-    <div class="tag" style="pointer-events:auto;">Complex Products</div>
-    <div class="tag" style="pointer-events:auto;">SaaS</div>
-    <div class="tag" style="pointer-events:auto;">Native Mobile</div>
-    <div class="tag" style="pointer-events:auto;">UX Research</div>
-    <div class="tag" style="pointer-events:auto;">Interaction Design</div>
+    <div class="tag tag-yellow" style="pointer-events:auto;">Design Systems</div>
+    <div class="tag tag-black" style="pointer-events:auto;">Complex Products</div>
+    <div class="tag tag-black" style="pointer-events:auto;">SaaS</div>
+    <div class="tag tag-purple" style="pointer-events:auto;">Native Mobile</div>
+    <div class="tag tag-green" style="pointer-events:auto;">UX Research</div>
+    <div class="tag tag-orange" style="pointer-events:auto;">AI-Native Design</div>
+    <div class="tag tag-white" style="pointer-events:auto;">Design Engineering</div>
   </div>
 
   <!-- Drag hint — fades in once the pills settle, gone for good on first throw -->
@@ -463,9 +473,9 @@
     <span class="drag-hint-sign">K.</span>
     <svg class="drag-hint-arrow" width="72" height="98" viewBox="0 0 72 98" fill="none">
       <path d="M56 6C62 30 58 54 42 78"
-            stroke="#1E35FF" stroke-width="2" stroke-linecap="round" fill="none"/>
+            stroke="#1D1D1B" stroke-width="2" stroke-linecap="round" fill="none"/>
       <path d="M40 56C40 68 41 76 42 80M42 80C46 74 51 69 57 65"
-            stroke="#1E35FF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            stroke="#1D1D1B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
     </svg>
   </div>
 
@@ -481,7 +491,7 @@
       </a>
 
       <a href="case-terena.html" class="reveal work-card">
-        <div class="thumb"><img src="case studies/terena/terena-cover.png" alt="Terena"></div>
+        <div class="thumb"><img loading="lazy" decoding="async" src="home-thumbs/terena.jpg" alt="Terena"></div>
         <p class="tags">Healthcare, Design Systems</p>
         <p class="headline">Terena. Turning a traditional specialist clinic into a digital service</p>
       </a>
@@ -490,13 +500,13 @@
     <!-- The rest: 3-up -->
     <div class="work-rest">
       <a href="case-mcs-design-system.html" class="reveal work-card">
-        <div class="thumb"><img src="case studies/ds/ds-cover.png?v=2" alt="MCS Design System"></div>
+        <div class="thumb"><img loading="lazy" decoding="async" src="home-thumbs/ds.jpg" alt="MCS Design System"></div>
         <p class="tags">Design System, SaaS</p>
         <p class="headline">Spaceit MCS Design System: Building one system for an evolving mission-control product</p>
       </a>
 
       <a href="case-pleier.html" class="reveal work-card">
-        <div class="thumb"><img src="case studies/pleier/pleier-cover.jpg" alt="PLEIER"></div>
+        <div class="thumb"><img loading="lazy" decoding="async" src="home-thumbs/pleier.jpg" alt="PLEIER"></div>
         <p class="tags">Lifestyle, Mobile App</p>
         <p class="headline">Pleier for Postimees Grupp — one app for radio and podcasts</p>
       </a>
@@ -508,7 +518,7 @@
       </a>
 
       <a href="case-sqence.html" class="reveal work-card">
-        <div class="thumb"><img src="case studies/sqence/sqence-cover.jpg" alt="SQENCE" style="object-position:top;"></div>
+        <div class="thumb"><img loading="lazy" decoding="async" src="home-thumbs/sqence.jpg" alt="SQENCE" style="object-position:top;"></div>
         <p class="tags">Social Media, Mobile App</p>
         <p class="headline">SQENCE. A real-time social network built on one rule: post first, see after.</p>
       </a>
@@ -516,29 +526,19 @@
       <!-- Hidden on 2026-09-10. The case page itself is untouched;
            delete these two comment markers to bring the card back. -->
       <!--
-      <a href="case-ecommerce.html" class="reveal work-card">
-        <div class="thumb"><img src="toimib1.jpg" alt="Toimib e-commerce"></div>
-        <p class="tags">E-Commerce, Web Design, MVP</p>
-        <p class="headline">A full e-commerce experience for a platform with verified products.</p>
-      </a>
       -->
 
       <!-- Hidden on 2026-09-10. The case page itself is untouched;
            delete these two comment markers to bring the card back. -->
       <!--
-      <a href="case-spaceit-web.html" class="reveal work-card">
-        <div class="thumb"><img src="case studies/spaceit web/spaceit-web-cover.jpg" alt="Spaceit Website"></div>
-        <p class="tags">SaaS, Web Design</p>
-        <p class="headline">Spaceit website redesign. Rebuilding the public face of a space-tech startup.</p>
-      </a>
       -->
     </div>
 
   </section>
 
   <!-- ─── Selected brands ──────────────────────────────────────────── -->
-  <section id="selected-brands" style="position:relative; z-index:2; background:#040002; padding:100px 0;">
-    <p class="reveal section-title" style="font-size:clamp(28px, 3vw, 40px); font-weight:500; margin:0 0 64px; padding:0 48px; letter-spacing:-0.02em; line-height:1.2; color:#ffffff;">Selected brands I've designed for</p>
+  <section id="selected-brands" style="position:relative; z-index:2; background:#1D1D1B; padding:100px 0;">
+    <p class="reveal section-title" style="font-size:clamp(28px, 3vw, 40px); font-weight:900; margin:0 0 64px; padding:0 48px; letter-spacing:-0.02em; line-height:1.2; color:#F3F3F1;">Selected brands I've designed for</p>
     <div class="brands-marquee reveal">
       <div class="brands-track">
         <!-- set 1 -->
@@ -580,11 +580,19 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/matter-js/0.20.0/matter.min.js"></script>
 
   <script>
+    // First visit in this tab plays the intro animations; coming back (from a case, via the logo) skips them
+    var RETURNING = (function() {
+      var nav = performance.getEntriesByType('navigation')[0];
+      var seen = sessionStorage.getItem('home-visited') === '1';
+      sessionStorage.setItem('home-visited', '1');
+      return seen && !(nav && nav.type === 'reload');
+    })();
+
     // ── Typing animation ───────────────────────────────
     (function() {
       var words = [
-        { text: 'Katja.', color: '#040002' },
-        { text: 'a product designer.', color: '#040002' }
+        { text: 'Katja.', color: '#1D1D1B' },
+        { text: 'a product designer.', color: '#1D1D1B' }
       ];
       var el = document.getElementById('typed');
       var wordIndex = 0;
@@ -601,7 +609,7 @@
         if (!isDeleting) {
           var sub = current.text.substring(0, charIndex + 1);
           if (sub.endsWith('.')) {
-            el.innerHTML = '<span style="color:' + current.color + '">' + sub.slice(0,-1) + '</span><span style="color:#040002">.</span>';
+            el.innerHTML = '<span style="color:' + current.color + '">' + sub.slice(0,-1) + '</span><span style="color:#1D1D1B">.</span>';
           } else {
             el.innerHTML = '<span style="color:' + current.color + '">' + sub + '</span>';
           }
@@ -614,7 +622,7 @@
         } else {
           var sub2 = current.text.substring(0, charIndex - 1);
           if (sub2.endsWith('.')) {
-            el.innerHTML = '<span style="color:' + current.color + '">' + sub2.slice(0,-1) + '</span><span style="color:#040002">.</span>';
+            el.innerHTML = '<span style="color:' + current.color + '">' + sub2.slice(0,-1) + '</span><span style="color:#1D1D1B">.</span>';
           } else {
             el.innerHTML = '<span style="color:' + current.color + '">' + sub2 + '</span>';
           }
@@ -628,7 +636,26 @@
           setTimeout(tick, deleteSpeed);
         }
       }
-      setTimeout(tick, 800);
+      if (RETURNING) {
+        el.innerHTML = '<span style="color:#1D1D1B">Katja</span><span style="color:#1D1D1B">.</span>';
+        charIndex = words[0].text.length;
+        setTimeout(function() { isDeleting = true; tick(); }, pauseAfterType);
+      } else {
+        setTimeout(tick, 800);
+      }
+    })();
+
+    // ── Play card videos only while visible ─────────────
+    (function() {
+      var vids = document.querySelectorAll('video');
+      if (!('IntersectionObserver' in window)) return;
+      var vo = new IntersectionObserver(function(entries) {
+        entries.forEach(function(e) {
+          if (e.isIntersecting) { var p = e.target.play(); if (p && p.catch) p.catch(function(){}); }
+          else e.target.pause();
+        });
+      }, { threshold: 0.05 });
+      vids.forEach(function(v) { v.preload = 'metadata'; vo.observe(v); });
     })();
 
     // ── Reveal on scroll ────────────────────────────────
@@ -646,6 +673,13 @@
         });
       }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
 
+      if (RETURNING) {
+        reveals.forEach(function(el) {
+          el.style.transition = 'none';
+          el.classList.add('visible');
+        });
+        return;
+      }
       reveals.forEach(function(el) { observer.observe(el); });
     })();
 
@@ -780,11 +814,11 @@
         if (hintState === 'waiting') {
           // Settled = every pill is barely moving and has actually landed (not still falling in).
           var settled = tagBodies.every(function(tb) {
-            return tb.body.speed < 0.4 && tb.body.position.y > window.scrollY + vh * 0.35;
+            return tb.body.speed < 0.6 && tb.body.position.y > window.scrollY + vh * 0.35;
           });
           if (!settled) { hintClock = 0; return; }
           hintClock++;
-          if (hintClock <= 40) return; // ~0.7s of calm, so a pause mid-bounce doesn't trigger it
+          if (hintClock <= 20) return; // ~0.3s of calm, so a pause mid-bounce doesn't trigger it
           hintState = 'active';
         }
 
@@ -793,6 +827,59 @@
         // the page moves, and bring it back when the user returns to the top.
         var atTop = window.scrollY < 60;
         hintEl.classList.toggle('is-visible', atTop);
+      }
+
+      // Remember where every pill lies, so coming back shows them exactly as they were left.
+      function savePills() {
+        try {
+          sessionStorage.setItem('home-pills', JSON.stringify(tagBodies.map(function(tb) {
+            return [tb.body.position.x, tb.body.position.y, tb.body.angle];
+          })));
+        } catch (e) {}
+      }
+      window.addEventListener('pagehide', savePills);
+      document.addEventListener('click', function(e) { if (e.target.closest('a')) savePills(); });
+
+      // Returning visit: no falling animation. Keep pills hidden and frozen until the
+      // scroll position is restored and the page has loaded, then settle them instantly.
+      if (RETURNING) {
+        hintState = 'dismissed';
+        Runner.stop(runner);
+        tagBodies.forEach(function(tb) { tb.el.style.visibility = 'hidden'; });
+        var settledNow = false;
+        function settleNow() {
+          if (settledNow) return;
+          settledNow = true;
+          vh = window.innerHeight;
+          Body.setPosition(floor, { x: vw / 2, y: window.scrollY + vh + wallThickness / 2 - 10 });
+          buildObstacles();
+          var saved = null;
+          try { saved = JSON.parse(sessionStorage.getItem('home-pills')); } catch (e) {}
+          if (saved && saved.length === tagBodies.length) {
+            // Put every pill back exactly where it was left
+            tagBodies.forEach(function(tb, i) {
+              Body.setPosition(tb.body, { x: saved[i][0], y: saved[i][1] });
+              Body.setAngle(tb.body, saved[i][2]);
+              Body.setVelocity(tb.body, { x: 0, y: 0 });
+              Body.setAngularVelocity(tb.body, 0);
+            });
+          } else {
+            // No saved state: drop them from the top of the page and let gravity settle them offscreen-fast
+            tagBodies.forEach(function(tb, i) {
+              Body.setPosition(tb.body, { x: Math.max(tb.w / 2 + 10, Math.min(vw - tb.w / 2 - 10, vw - 400 + (Math.random() - 0.5) * 300)), y: -80 - i * 100 });
+              Body.setVelocity(tb.body, { x: 0, y: 0 });
+            });
+            for (var n = 0; n < 1500; n++) Engine.update(engine, 1000 / 60);
+          }
+          tagBodies.forEach(function(tb) { tb.el.style.visibility = ''; });
+          Runner.run(runner, engine);
+        }
+        function tryReady() {
+          if (window.__homeRestored && document.readyState === 'complete') setTimeout(settleNow, 50);
+        }
+        window.addEventListener('load', tryReady);
+        window.addEventListener('home-restored', tryReady);
+        setTimeout(settleNow, 4000);
       }
 
       // Manual drag — supports both mouse and touch, accounts for scroll offset
@@ -891,17 +978,24 @@
         });
       });
 
-      // Render — positions are in page coordinates, offset by scroll for fixed layer
+      // Render — positions are in page coordinates, offset by scroll for fixed layer.
+      // Transform-only (no layout reads/writes per frame); sizes are cached.
+      tagBodies.forEach(function(tb) {
+        tb.w = tb.el.offsetWidth; tb.h = tb.el.offsetHeight;
+        tb.el.style.left = '0px'; tb.el.style.top = '0px';
+        tb.el.style.willChange = 'transform';
+      });
+      window.addEventListener('resize', function() {
+        tagBodies.forEach(function(tb) { tb.w = tb.el.offsetWidth; tb.h = tb.el.offsetHeight; });
+      });
       (function render() {
         var scrollY = window.scrollY;
         tagBodies.forEach(function(tb) {
           var pos = tb.body.position;
-          var angle = tb.body.angle;
-          var w = tb.el.offsetWidth;
-          var h = tb.el.offsetHeight;
-          tb.el.style.left = (pos.x - w / 2) + 'px';
-          tb.el.style.top = (pos.y - h / 2 - scrollY) + 'px';
-          tb.el.style.transform = 'rotate(' + angle + 'rad)';
+          var key = pos.x.toFixed(1) + '|' + pos.y.toFixed(1) + '|' + tb.body.angle.toFixed(3) + '|' + scrollY;
+          if (tb.key === key) return;
+          tb.key = key;
+          tb.el.style.transform = 'translate(' + (pos.x - tb.w / 2) + 'px,' + (pos.y - tb.h / 2 - scrollY) + 'px) rotate(' + tb.body.angle + 'rad)';
         });
         updateHint();
         requestAnimationFrame(render);
@@ -910,6 +1004,29 @@
 
   </script>
 
+  <script>
+    // Remember scroll position so Back from a case returns to the same spot
+    (function() {
+      if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+      var KEY = 'home-scroll';
+      function save() { sessionStorage.setItem(KEY, String(window.scrollY)); }
+      window.addEventListener('pagehide', save);
+      document.addEventListener('click', function(e) { if (e.target.closest('a')) save(); });
+      var nav = performance.getEntriesByType('navigation')[0];
+      var y = parseFloat(sessionStorage.getItem(KEY));
+      function done() { window.__homeRestored = true; window.dispatchEvent(new Event('home-restored')); }
+      if (nav && (nav.type === 'back_forward' || nav.type === 'navigate') && y > 0 && document.referrer.indexOf(location.host) !== -1) {
+        var tries = 0;
+        (function go() {
+          window.scrollTo({ top: y, left: 0, behavior: 'instant' });
+          if (Math.abs(window.scrollY - y) > 2 && tries++ < 30) setTimeout(go, 100);
+          else done();
+        })();
+      } else {
+        done();
+      }
+    })();
+  </script>
   <script src="header.js" data-state="home"></script>
 
 </body>
