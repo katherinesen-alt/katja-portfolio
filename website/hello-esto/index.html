@@ -619,7 +619,8 @@ html.still .m-conn line, html.still .m-conn path[pathLength] { animation: none !
     const fr = sec.querySelector('.obframe');
     sec.querySelectorAll('[data-ob]').forEach(th => {
       th.addEventListener('mouseenter', () => {
-        fr.src = 'assets/onboarding/live.html#' + th.dataset.ob;
+        if (!fr.src) fr.src = 'assets/onboarding/live.html#' + th.dataset.ob;
+        else if (fr.contentWindow) fr.contentWindow.postMessage({ ob: th.dataset.ob }, '*');
         const x = Math.min(Math.max(th.offsetLeft + th.offsetWidth / 2 - 162, 40), 1920 - 400);
         fr.style.left = x + 'px'; fr.style.top = '120px'; fr.classList.add('on');
       });
