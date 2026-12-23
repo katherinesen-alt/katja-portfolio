@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base href="/hello-esto/">
+<meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jekaterina Senina, selected work for ESTO</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400..900&display=swap" rel="stylesheet">
+<style>
+html, body { margin: 0; height: 100%; background: #121211; overflow: hidden; }
+body { font-family: 'Onest', Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.viewport { position: fixed; inset: 0; overflow: hidden; }
+.stage { position: absolute; left: 50%; top: 50%; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.stage section { position: absolute; inset: 0; width: 1920px; height: 1080px; box-sizing: border-box; overflow: hidden;
+  opacity: 0; visibility: hidden; transition: opacity .45s ease, visibility 0s linear .45s; }
+.stage section.is-active { opacity: 1; visibility: visible; transition: opacity .45s ease, visibility 0s; z-index: 2; }
+.stage h1, .stage h2, .stage h3, .stage p { margin: 0; }
+.stage ul, .stage ol { margin: 0; }
+.stage a { text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.glow { border-radius: 50%; background: linear-gradient(115deg, #F9F367 0%, #BEF064 35%, #7CD5E3 65%, #DAB0FA 100%); filter: blur(80px); opacity: .7; }
+.phone-web { box-sizing: border-box; padding: 10px; border-radius: 57px; background: linear-gradient(150deg, #323234, #151516); box-shadow: inset 0 0 0 1.5px #48484a, 0 60px 90px -30px rgba(31,31,31,.5), 0 28px 44px -24px rgba(31,31,31,.35); z-index: 2; }
+.phone-web img { display: block; width: 100%; height: auto; border-radius: 47px; }
+.phone-web video { position: static; }
+.replay { padding: 0; border: 0; background: none; color: #5C5C58; font: 500 18px/1.2 'Onest', Arial, sans-serif; cursor: pointer; text-align: center; }
+.replay:hover { color: #1D1D1B; text-decoration: underline; text-underline-offset: 4px; }
+.mascot { display: block; height: auto; filter: drop-shadow(0 30px 30px rgba(31,31,31,.3)); }
+@keyframes floaty { 0%, 100% { translate: 0 0; } 50% { translate: 0 -16px; } }
+.float { animation: floaty 6s ease-in-out infinite; }
+.float-b { animation-delay: -2.5s; animation-duration: 7s; }
+.term-win { box-sizing: border-box; border-radius: 16px; overflow: hidden; background: #161618; color: #E8E8EA; box-shadow: 0 30px 90px rgba(0,0,0,.22); }
+.term-win .bar { height: 44px; display: flex; align-items: center; gap: 9px; padding: 0 18px; background: #222226; }
+.term-win .bar i { width: 13px; height: 13px; border-radius: 50%; background: #FF5F57; display: block; }
+.term-win .bar i:nth-child(2) { background: #FEBC2E; } .term-win .bar i:nth-child(3) { background: #28C840; }
+.term-win .bar span { margin-left: 12px; font-size: 16px; color: #7C7C84; }
+.term-win pre { margin: 0; font-family: "SF Mono", ui-monospace, Menlo, monospace; font-size: 18px; line-height: 1.5; padding: 24px 32px; white-space: pre-wrap; }
+.t-dim { color: #7C7C84; } .t-g { color: #7EE08A; } .t-b { color: #8AB4FF; } .t-o { color: #F0A35E; } .t-w { color: #fff; }
+.caret { display: inline-block; width: 10px; height: 21px; background: #E8E8EA; vertical-align: -3px; animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.term-win .ln { opacity: 0; transition: opacity .25s; } .term-win .ln.v { opacity: 1; }
+html.still .term-win .ln { opacity: 1; }
+.sim-screen { position: absolute; overflow: hidden; border-radius: 50px; background: #F4F4F5; box-shadow: 0 0 0 11px #1A1A1A, 0 30px 80px rgba(0,0,0,.25); }
+.sim-screen > img { position: absolute; left: 0; top: 0; width: 100%; }
+.oldv { position: absolute; left: 0; right: 0; top: 58px; bottom: 0; background: #fff; transition: opacity .7s; }
+html.still .oldv { opacity: 0; }
+.oldv .o-rows { padding: 37px 15px 0; }
+.oldv .o-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; }
+.oldv .o-tt { font: 500 14.6px/1.25 -apple-system, 'Onest', sans-serif; color: #1F1F1F; }
+.oldv .o-mt { margin-top: 3px; font: 400 11px/1.2 -apple-system, sans-serif; color: #6E6E73; display: flex; gap: 6px; align-items: center; }
+.oldv .o-tag { font-size: 10px; font-weight: 500; padding: 1px 5px; border-radius: 4px; }
+.oldv .o-tag.g { background: #E3F6E6; color: #2E9A48; } .oldv .o-tag.b { background: #E1F4FA; color: #1A8DB0; }
+.oldv .o-rui { display: flex; gap: 3px; } .oldv .o-rui b { display: flex; flex-direction: column-reverse; gap: 1.6px; }
+.oldv .o-rui b i { width: 6.5px; height: 2.6px; border-radius: 1px; background: #E5E5EA; display: block; }
+.ah { opacity: 0; } .stage section.play .ah { animation: fade .2s ease var(--d, 0s) both; } html.still .ah { opacity: 1; }
+.flowdots { opacity: 0; } .stage section.play .flowdots { animation: fade .4s ease .2s both; } html.still .flowdots { display: none; }
+.stage section.play .m.m-zoom { animation: zoom .5s cubic-bezier(.2,.8,.2,1) var(--d,0s) both; }
+.stage section.play .m.m-left { animation: fromleft .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both; }
+.stage section.play .m.m-vline { animation: drawv 1s cubic-bezier(.7,0,.2,1) var(--d,0s) both; transform-origin: center top; }
+@keyframes zoom { from { opacity: 0; scale: .92; } to { opacity: 1; scale: 1; } }
+@keyframes fromleft { from { opacity: 0; translate: -70px 0; } to { opacity: 1; translate: 0 0; } }
+@keyframes drawv { from { scale: 1 0; } to { scale: 1 1; } }
+@keyframes halo { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,90,60,.35); } 50% { box-shadow: 0 0 0 12px rgba(255,90,60,0); } }
+.now-dot { animation: halo 2.4s ease-in-out infinite; }
+.obframe { position: absolute; z-index: 20; width: 324px; height: 654px; border: 0; pointer-events: none; opacity: 0; scale: .96; transform-origin: center top; transition: opacity .25s ease, scale .25s ease; background: transparent; }
+.obframe.on { opacity: 1; scale: 1.12; }
+.obframe { filter: drop-shadow(0 24px 36px rgba(0,0,0,.22)); }
+.fx { position: absolute; pointer-events: none; z-index: 5; }
+.sim-phone { box-sizing: border-box; border-radius: 52px; overflow: hidden; background: #F4F4F5; box-shadow: 0 0 0 11px #1A1A1A, 0 30px 80px rgba(0,0,0,.25); }
+.sim-phone img { display: block; width: 100%; }
+.cd { position: absolute; box-sizing: border-box; border-radius: 16px; padding: 18px 24px; font-size: 20px; line-height: 1.3; color: #1D1D1B; }
+.cd b { display: block; font-size: 26px; font-weight: 700; letter-spacing: -0.3px; margin-bottom: 2px; }
+.cd.in { background: #C9C0FF; } .cd.out { background: #BDE8C2; } .cd.both { background: #FFE07A; }
+.ob-peek { position: absolute; z-index: 20; width: 330px; pointer-events: none; opacity: 0; scale: .96; transition: opacity .25s ease, scale .25s ease; }
+.ob-peek.on { opacity: 1; scale: 1; }
+.ob-peek img { display: block; width: 100%; border-radius: 44px; box-shadow: 0 0 0 9px #1A1A1A, 0 40px 90px rgba(0,0,0,.3); }
+[data-ob] { cursor: zoom-in; transition: translate .2s ease; }
+[data-ob]:hover { translate: 0 -6px; }
+.again { position: absolute; right: 120px; top: 994px; height: auto; padding: 0; border: 0; background: none; color: #5C5C58; font: 500 18px/1.2 'Onest', Arial, sans-serif; cursor: pointer; }
+.again:hover { color: #1D1D1B; background: none; text-decoration: underline; text-underline-offset: 5px; }
+.again span { margin-left: 0; margin-right: 8px; }
+
+body { font-family: 'Onest', Arial, sans-serif; }
+section { padding: 104px 120px; background: #F3F3F1; color: #1D1D1B; }
+.dark { background: #1D1D1B; color: #F3F3F1; }
+h1 { font-family: 'Onest', Arial, sans-serif; font-size: 124px; font-weight: 900; line-height: 1.02; letter-spacing: -5px; }
+h2 { font-family: 'Onest', Arial, sans-serif; font-size: 68px; font-weight: 900; line-height: 1.08; letter-spacing: -2.4px; }
+h3 { font-family: 'Onest', Arial, sans-serif; font-size: 28px; font-weight: 700; line-height: 1.22; letter-spacing: -0.6px; }
+p { font-size: 26px; line-height: 1.42; }
+li { font-size: 26px; line-height: 1.42; }
+a { color: #1D1D1B; }
+.soft { color: #5C5C58; }
+.part { position: absolute; left: 120px; top: 1000px; width: 900px; font-size: 18px; line-height: 1.2; color: #5C5C58; }
+.dark .part { color: #B4B4AF; }
+.box { position: absolute; box-sizing: border-box; background: #FFFFFF; border-radius: 12px; padding: 26px 30px; }
+.line { position: absolute; height: 2px; background: #D3D3CE; }
+section { counter-increment: page; }
+section::after { content: counter(page); position: absolute; left: 1600px; top: 996px; width: 200px; text-align: right; font-size: 18px; line-height: 1.2; color: #5C5C58; }
+.dark::after { color: #B4B4AF; }
+.nonum::after { content: none; }
+.pill { position: absolute; box-sizing: border-box; height: 116px; padding: 0 20px; border-radius: 58px; text-align: center; white-space: nowrap; font-size: 52px; font-weight: 700; line-height: 116px; letter-spacing: -1.2px; }
+
+.tag { position: absolute; box-sizing: border-box; height: 48px; padding: 0 22px; border: 2px solid #1D1D1B; border-radius: 24px; font-size: 20px; font-weight: 600; line-height: 44px; white-space: nowrap; }
+.big { font-size: 48px; font-weight: 700; line-height: 1.14; letter-spacing: -1.3px; }
+.draft { background: #FAD978; }
+.box p, .box h3 { margin: 0; }
+
+
+/* ---------- entrance motion ---------- */
+.stage section .m { opacity: 0; }
+.stage section.play .m { animation: rise .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both; }
+.stage section.play .m.m-img { animation: fade .9s ease var(--d,0s) both; }
+.stage section.play .m.m-wipe { animation: wipe 1.6s cubic-bezier(.22,.8,.24,1) var(--d,0s) both; will-change: opacity, scale; }
+.stage section.play .m.m-bg { animation: fade 1.2s ease 0s both; }
+.stage section.play .m.m-line { animation: draw .9s cubic-bezier(.7,0,.2,1) var(--d,0s) both; transform-origin: left center; }
+.stage section.play .m.m-pop { animation: fade .6s ease var(--d,0s) both; }
+.stage section.play .m.m-box { animation: rise .7s cubic-bezier(.2,.8,.2,1) var(--d,0s) both; }
+.stage section.play .m.m-conn { animation: fade .3s linear var(--d,0s) both; }
+.stage section.play .m.m-conn line, .stage section.play .m.m-conn path[pathLength] { stroke-dasharray: 1; animation: stroke .9s cubic-bezier(.6,0,.2,1) var(--d,0s) both; }
+.stage section .m.m-words { opacity: 1; }
+.stage .wm { display: inline-block; overflow: hidden; vertical-align: top; padding: 0 .04em .12em; margin: 0 -.04em -.12em; }
+.stage .w { display: inline-block; translate: 0 110%; will-change: translate; }
+.stage section.play .w { animation: word 1.1s cubic-bezier(.22,.8,.24,1) var(--d,0s) both; }
+.stage section .m.m-row { opacity: 0; }
+.stage section.play .m.m-row { animation: row .6s cubic-bezier(.16,.84,.3,1) var(--d,0s) both; }
+
+@keyframes rise { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes lift { from { opacity: 0; translate: 0 40px; scale: .97; } to { opacity: 1; translate: 0 0; scale: 1; } }
+@keyframes settle { from { opacity: 0; scale: 1.07; filter: blur(10px); } to { opacity: 1; scale: 1; filter: blur(0); } }
+@keyframes wipe { from { opacity: 0; scale: 1.04; } to { opacity: .92; scale: 1; } }
+@keyframes bgin { from { opacity: 0; scale: 1.1; } to { opacity: 1; scale: 1; } }
+@keyframes draw { from { opacity: 1; scale: 0 1; } to { opacity: 1; scale: 1 1; } }
+@keyframes pop { from { opacity: 0; scale: .5; } to { opacity: 1; scale: 1; } }
+@keyframes fade { from { opacity: 0; } to { opacity: 1; } }
+@keyframes stroke { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes word { from { translate: 0 110%; } to { translate: 0 0; } }
+@keyframes row { from { opacity: 0; translate: -18px 0; } to { opacity: 1; translate: 0 0; } }
+
+/* ---------- chrome ---------- */
+.progress { position: fixed; left: 0; top: 0; height: 4px; width: 100%; background: rgba(255,255,255,.06); z-index: 10; }
+.progress i { display: block; height: 100%; width: 0; background: #FF5A3C; transition: width .6s cubic-bezier(.2,.7,.2,1); }
+.nav { position: fixed; left: 50%; bottom: 16px; translate: -50% 0; display: flex; gap: 8px; z-index: 10; opacity: 0; transition: opacity .3s; }
+.nav.show, .nav:hover, .nav:focus-within { opacity: 1; }
+.nav button { width: 44px; height: 44px; border-radius: 22px; border: 0; background: rgba(29,29,27,.78); color: #F3F3F1; font: 600 20px/44px 'Onest', Arial, sans-serif; cursor: pointer; padding: 0; }
+.nav button:hover { background: #1D1D1B; }
+.nav button:focus-visible, .again:focus-visible { outline: 3px solid #FF5A3C; outline-offset: 3px; }
+.nav button[disabled] { opacity: .35; cursor: default; }
+.hint { position: fixed; left: 50%; bottom: 72px; translate: -50% 0; z-index: 10; padding: 10px 18px; border-radius: 22px; background: rgba(29,29,27,.82); color: #F3F3F1; font: 500 15px/1.2 'Onest', Arial, sans-serif; transition: opacity .5s, translate .5s; pointer-events: none; }
+.hint.gone { opacity: 0; translate: -50% 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .stage section, .stage section.is-active { transition: none; translate: 0 0; }
+  .stage section .m, .stage .w { opacity: 1 !important; translate: 0 0 !important; animation: none !important; }
+  .progress i { transition: none; }
+}
+html.still .stage section, html.still .stage section.is-active { transition: none; translate: 0 0; }
+html.still .stage section .m, html.still .stage .w { opacity: 1 !important; translate: 0 0 !important; animation: none !important; }
+html.still .hint, html.still .nav { display: none; }
+html.still .m-conn line, html.still .m-conn path[pathLength] { animation: none !important; stroke-dasharray: none !important; }
+</style>
+</head>
+<body>
+<div class="progress" aria-hidden="true"><i></i></div>
+<main class="viewport" aria-live="polite">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<marker id="ah" viewBox="0 0 12 12" refX="10" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M1 1 L11 6 L1 11" fill="none" stroke="#1D1D1B" stroke-width="2"/></marker>
+<marker id="ahs" viewBox="0 0 12 12" refX="2" refY="6" markerWidth="12" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto"><path d="M11 1 L1 6 L11 11" fill="none" stroke="#1D1D1B" stroke-width="2"/></marker>
+</defs></svg>
+<div class="stage" id="stage">
+<section data-i="0" id="intro" class="nonum">
+<p class="tag" style="left:120px;top:72px">SELECTED WORK FOR ESTO&nbsp;&nbsp;/&nbsp;&nbsp;PRODUCT BUILDER</p>
+<h1 style="position:absolute;left:108px;line-height:0.92;font-size:200px;top:176px;letter-spacing:-8px;color:#ff5a3c;width:1053px;box-sizing:border-box">Jekaterina<br>Senina</h1>
+<p style="position:absolute;left:120px;top:674px;width:760px;font-size:52px;font-weight:700;line-height:1.2;letter-spacing:-1.2px">Product designer</p>
+<p style="position:absolute;left:120px;top:776px;width:720px;font-size:32px;line-height:1.4">I’ve designed products for people operating satellites, people who are deaf or hard of hearing, and people struggling to plan their day.</p>
+<p style="position:absolute;left:120px;top:976px;width:640px"><a href="https://katja.design" target="_blank" rel="noopener">katja.design</a></p>
+<p id="cbb8e7fd" style="position:absolute;width:720px;box-sizing:border-box;font-size:24px;font-weight:400;font-style:italic;line-height:1.2;letter-spacing:0;text-transform:none;color:#5c5c58;top:962px;right:49px">Taking colour tokens very seriously.</p>
+<img src="assets/portrait.webp" id="79357c85" style="position:absolute; right:128px; bottom:128px; width:640px; height:853px; opacity:0.92">
+
+</section>
+
+<section data-i="1" id="about" class="">
+<h2>Hi, I’m Katja.</h2>
+<p style="position:absolute;left:120px;top:206px;width:760px;font-size:38px;font-weight:700;line-height:1.3;letter-spacing:-0.8px">I’m a product designer from Tallinn, taking products from a messy problem to a working release.</p>
+<h3 style="position:absolute;left:120px;top:468px;width:700px">How I work</h3>
+<p style="position:absolute;left:120px;top:516px;width:700px">My approach is to learn a difficult subject, understand the people who use the product and take the idea from research to release together with the team.</p>
+<p style="position:absolute;left:120px;top:660px;width:700px">I use AI throughout my product design process, from research and data analysis to building and testing. This allows me to work more independently and bring ideas into production faster.</p>
+<p style="position:absolute;left:900px;top:222px;width:200px;text-align:right;font-size:22px;color:#FF5A3C;font-weight:700">2026–now</p><p style="position:absolute;left:1146px;top:218px;width:660px;font-size:28px;font-weight:700;letter-spacing:-0.4px">Slycora</p><p class="soft" style="position:absolute;left:1146px;top:260px;width:660px;font-size:22px">Co-founding designer of a daily planner for people with ADHD</p>
+<p style="position:absolute;left:900px;top:367px;width:200px;text-align:right;font-size:22px;color:#5C5C58">2025–2026</p><p style="position:absolute;left:1146px;top:363px;width:660px;font-size:28px;font-weight:700;letter-spacing:-0.4px">Rethink</p><p class="soft" style="position:absolute;left:1146px;top:405px;width:660px;font-size:22px">Product design across healthcare, utilities, construction and more</p>
+<p style="position:absolute;left:900px;top:512px;width:200px;text-align:right;font-size:22px;color:#5C5C58">2023–2025</p><p style="position:absolute;left:1146px;top:508px;width:660px;font-size:28px;font-weight:700;letter-spacing:-0.4px">Sqence</p><p class="soft" style="position:absolute;left:1146px;top:550px;width:660px;font-size:22px">Photo-sharing app, from first concept to iOS and Android</p>
+<p style="position:absolute;left:900px;top:657px;width:200px;text-align:right;font-size:22px;color:#5C5C58">2022–2025</p><p style="position:absolute;left:1146px;top:653px;width:660px;font-size:28px;font-weight:700;letter-spacing:-0.4px">Spaceit</p><p class="soft" style="position:absolute;left:1146px;top:695px;width:660px;font-size:22px">The only designer of satellite mission control, for three years</p>
+<p style="position:absolute;left:900px;top:802px;width:200px;text-align:right;font-size:22px;color:#5C5C58">2019–2022</p><p style="position:absolute;left:1146px;top:798px;width:660px;font-size:28px;font-weight:700;letter-spacing:-0.4px">Postimees Grupp</p><p class="soft" style="position:absolute;left:1146px;top:840px;width:660px;font-size:22px">News portal redesign and a library of 150+ components</p>
+<p class="part">About me</p>
+
+</section>
+
+<section data-i="2" id="cases" class="">
+<h2>Two products that show different sides of my work.</h2>
+<div class="box" style="left:120px;top:236px;width:820px;height:668px;padding:0;overflow:hidden">
+<div style="position:absolute;left:0;top:0;width:820px;height:374px;overflow:hidden;background:linear-gradient(125deg,#F9F367 0%,#BEF064 36%,#9BDDB4 58%,#7CD5E3 72%,#DAB0FA 100%)">
+<img src="assets/logo-black.svg" alt="Slycora" style="position:absolute;left:30px;top:30px;width:170px">
+<p style="position:absolute;left:44px;top:214px;width:420px;margin:0;font-size:44px;font-weight:800;line-height:1.05;letter-spacing:-1.4px;color:#1F1F1F">A daily planner for ADHD minds</p>
+<div class="phone-web" style="position:absolute;left:526px;top:36px;width:240px;padding:7px;border-radius:37px"><img src="assets/slycora-now-library.png" alt="Slycora Now screen with Start task" style="border-radius:30px"></div>
+</div>
+<p class="soft" style="position:absolute;left:44px;top:406px;width:732px;font-size:20px;font-weight:400;font-style:normal;line-height:1.2;letter-spacing:0;text-transform:none">Case 1 · Building with AI and measuring impact</p>
+<p class="big" style="position:absolute;left:44px;top:448px;width:732px">Slycora</p>
+<p style="position:absolute;left:44px;top:520px;width:732px;font-size:24px">A daily planner for people with ADHD. I build features directly in code, ship them together with developers and use product data to guide further improvements.</p>
+</div>
+<div class="box" style="left:980px;top:236px;width:820px;height:668px;padding:0;overflow:hidden">
+<img src="assets/mcs-laptop.jpg" alt="Spaceit dashboard on a laptop" style="position:absolute;left:0;top:0;width:820px;height:374px;object-fit:cover">
+<p class="soft" style="position:absolute;left:44px;top:406px;width:732px;font-size:20px;font-weight:400;font-style:normal;line-height:1.2;letter-spacing:0;text-transform:none">Case 2 · Designing complex systems</p>
+<p class="big" style="position:absolute;left:44px;top:448px;width:732px">Spaceit MCS</p>
+<p style="position:absolute;left:44px;top:520px;width:732px;font-size:24px">As the sole designer, I worked with satellite operators to bring fragmented workflows into one platform that supported two real satellite missions.</p>
+</div>
+<p class="part">About me</p>
+
+</section>
+<section data-i="3" id="sly" class="nonum">
+<div class="glow" aria-hidden="true" style="position:absolute;left:900px;top:250px;width:960px;height:560px"></div><div class="phone-web" style="position:absolute;left:1180px;top:130px;width:380px"><img src="assets/slycora-now-screen.webp" alt="Slycora Now screen with the next task, Mark done and Postpone"></div><div style="position:absolute;left:930px;top:560px;width:280px;z-index:3"><img class="mascot float" src="assets/lumi-float.webp" alt="" style="width:280px"></div><div style="position:absolute;left:1520px;top:250px;width:270px;z-index:3"><img class="mascot float float-b" src="assets/zip-float.webp" alt="" style="width:270px"></div>
+<h1 style="position:absolute;left:112px;top:96px;width:760px;font-size:184px;letter-spacing:-8px;line-height:1.02;color:#ff5a3c">Slycora</h1>
+<p style="position:absolute;left:120px;top:320px;width:680px;font-size:26px;font-weight:400;font-style:normal;line-height:1.42;letter-spacing:0;text-transform:none;color:#1d1d1b">A daily planner for adults with ADHD, and for anyone who finds it hard to start tasks.</p>
+<p style="position:absolute;left:120px;top:892px;width:900px;color:#1d1d1b"><b>Case 1: Building with AI and measuring impact</b><br>Co-founding designer, designing and shipping with Claude Code</p>
+
+</section>
+<section data-i="4" id="slyvideo" class="">
+<h2>Slycora in use.</h2>
+<p style="position:absolute;left:120px;top:206px;width:720px;font-size:26px;line-height:1.42">Slycora takes care of organising tasks, planning and prioritising, reducing the mental load of managing your day.</p>
+<p class="soft" style="position:absolute;left:120px;top:348px;width:60px;font-size:22px">01</p><h3 style="position:absolute;left:190px;top:342px;width:760px;margin:0;font-size:28px">Get tasks out of your head</h3><p class="soft" style="position:absolute;left:190px;top:382px;width:760px;font-size:24px">Add tasks in your own words, without sorting them.</p><p class="soft" style="position:absolute;left:120px;top:476px;width:60px;font-size:22px">02</p><h3 style="position:absolute;left:190px;top:470px;width:760px;margin:0;font-size:28px">Leave the planning to Slycora</h3><p class="soft" style="position:absolute;left:190px;top:510px;width:760px;font-size:24px">It prioritises tasks and plans around your energy.</p><p class="soft" style="position:absolute;left:120px;top:604px;width:60px;font-size:22px">03</p><h3 style="position:absolute;left:190px;top:598px;width:760px;margin:0;font-size:28px">Focus on one task</h3><p class="soft" style="position:absolute;left:190px;top:638px;width:760px;font-size:24px">See what to do now, and why it matters.</p>
+<p style="position:absolute;left:120px;top:862px;width:240px;font-size:28px;font-weight:700;letter-spacing:-0.5px"><a href="https://apps.apple.com/app/id6765946780" target="_blank" rel="noopener">App Store ↗</a></p>
+<p style="position:absolute;left:350px;top:862px;width:240px;font-size:28px;font-weight:700;letter-spacing:-0.5px"><a href="https://slycora.com" target="_blank" rel="noopener">Website ↗</a></p>
+<div class="phone-web" style="position:absolute;left:1180px;top:130px;width:380px"><video data-list="assets/walk-1.mp4,assets/walk-3.mp4,assets/walk-4.mp4" data-src="assets/walk-1.mp4" muted playsinline preload="none" poster="assets/slycora-myplan.jpg" aria-label="Screen recordings of Slycora: adding tasks, task details, My plan and the widget" style="display:block;width:100%;aspect-ratio:592/1280;border-radius:47px;background:#000;object-fit:cover"></video></div>
+<button class="replay" type="button" style="position:absolute;left:1270px;top:946px;width:200px"><span aria-hidden="true">↺</span> Start over</button>
+<p class="part">Slycora · Product</p>
+
+</section>
+
+<section data-i="5" id="loop" class="">
+<svg aria-hidden="true" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><polygon points="100,600 530,250 960,600 530,950" fill="#ECECE9"/><polygon points="960,600 1390,250 1820,600 1390,950" fill="#ECECE9"/></svg>
+<h2>How I work now, from a problem to the numbers.</h2>
+<div class="box" style="left:120px;top:236px;width:304px;height:236px"><h3>1. Research</h3><p class="soft" style="font-size:22px;margin-top:6px">User feedback, interviews and our knowledge base of research.</p></div><div class="box" style="left:464px;top:236px;width:304px;height:236px"><h3>2. Decide</h3><p class="soft" style="font-size:22px;margin-top:6px">I agree the change with the team and how we’ll measure it.</p></div><div class="box" style="left:808px;top:236px;width:304px;height:236px"><h3>3. Build</h3><p class="soft" style="font-size:22px;margin-top:6px">I design in code with Claude Code, for iOS and Android.</p></div><div class="box" style="left:1152px;top:236px;width:304px;height:236px"><h3>4. Ship</h3><p class="soft" style="font-size:22px;margin-top:6px">A pull request. Developers review it.</p></div><div class="box" style="left:1496px;top:236px;width:304px;height:236px"><h3>5. Measure</h3><p class="soft" style="font-size:22px;margin-top:6px">A daily brief shows what changed in the data.</p></div>
+<svg class="conn" aria-hidden="true" style="position:absolute;left:1634.0px;top:458.0px;width:28.0px;height:96.0px;overflow:visible;color:#1D1D1B" viewBox="1634.0 458.0 28.0 96.0"><line x1="1648.0" y1="472.0" x2="1648.0" y2="540.0" stroke="currentColor" stroke-width="2" pathLength="1"/></svg><svg class="conn" aria-hidden="true" style="position:absolute;left:258.0px;top:526.0px;width:1404.0px;height:28.0px;overflow:visible;color:#1D1D1B" viewBox="258.0 526.0 1404.0 28.0"><line x1="1648.0" y1="540.0" x2="272.0" y2="540.0" stroke="currentColor" stroke-width="2" pathLength="1"/></svg><svg class="conn" aria-hidden="true" style="position:absolute;left:258.0px;top:458.0px;width:28.0px;height:96.0px;overflow:visible;color:#1D1D1B" viewBox="258.0 458.0 28.0 96.0"><line x1="272.0" y1="540.0" x2="272.0" y2="472.0" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg>
+<div class="box" style="left:120px;top:610px;width:1680px;padding:40px 44px;background:#1D1D1B"><p style="color:#B4B4AF;font-size:22px;margin:0">Example: the new onboarding, November 2026</p><p style="color:#FFFFFF;font-size:26px;font-weight:400;line-height:1.38;margin:12px 0 0">Users went through onboarding but didn’t understand why they needed the app or what its value was. I redesigned it to show the value before sign-up, went from research to pull requests for iOS and Android in four days, and now follow its effect in the daily brief.</p></div>
+<p class="part">Slycora · How I work now</p>
+
+</section>
+<section data-i="6" id="workspace" class="">
+<h2>My workspace: Claude Code, OS simulators and real phones.</h2>
+<div class="term-win" style="position:absolute;left:120px;top:290px;width:1220px;height:650px"><div class="bar"><i></i><i></i><i></i><span>app-ios · claude</span></div><pre><span class="ln"><span class="t-o">✻</span> <span class="t-w">Claude Code</span>   <span class="t-dim">~/slycora/app-ios · branch work</span></span>
+<span class="ln"> </span>
+<span class="ln" data-type="1"><span class="t-w">&gt; </span><span class="typed"></span></span>
+<span class="ln"> </span>
+<span class="ln"><span class="t-g">⏺</span> Read(<span class="t-b">Slycora/Views/Components/TaskCard.swift</span>)</span>
+<span class="ln"><span class="t-g">⏺</span> Update(<span class="t-b">TaskCard.swift</span>)</span>
+<span class="ln"><span class="t-dim">  ⎿  cardBackground: RoundedRectangle(cornerRadius: 16)</span></span>
+<span class="ln"><span class="t-g">⏺</span> Update(<span class="t-b">SlycoraTokens.swift</span>)</span>
+<span class="ln"><span class="t-dim">  ⎿  + backgroundBraindumpCard   light #FFFFFF · dark #1E1E1E</span></span>
+<span class="ln"><span class="t-g">⏺</span> Update(<span class="t-b">design/library/assets/components.js</span>)</span>
+<span class="ln"><span class="t-dim">  ⎿  the same card on the library page</span></span>
+<span class="ln"><span class="t-g">⏺</span> Bash(<span class="t-b">xcodebuild -scheme Slycora build</span>)</span>
+<span class="ln"><span class="t-dim">  ⎿  </span><span class="t-g">** BUILD SUCCEEDED **</span></span>
+<span class="ln"><span class="t-g">⏺</span> Bash(<span class="t-b">xcrun simctl launch booted com.slycora.alpha -DemoTab backlog</span>)</span>
+<span class="ln"> </span>
+<span class="ln"><span class="t-w">⏺</span> Braindump is open in the simulator, light mode. A white card per</span>
+<span class="ln">  task, 16 pt corners, scores on the right, tags in their own row.</span>
+<span class="ln">  Shall I open dark mode too?</span>
+<span class="ln"> </span>
+<span class="ln"><span class="t-w">&gt; </span><span class="caret"></span></span></pre></div>
+<div class="sim-screen" style="position:absolute;left:1490px;top:290px;width:299px;height:650px"><img src="assets/sim-cards-demo.png" alt="Braindump in the iOS simulator with a white card for every task"><div class="oldv"><div class="o-rows"><div class="o-row"><div><div class="o-tt">Team sync with design</div><div class="o-mt">30m<span class="o-tag g">Planned</span></div></div><div class="o-rui"><b><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i></i></b><b><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i></i><i></i></b><b><i style="background:#FFD60A"></i><i style="background:#FFD60A"></i><i></i><i></i><i></i></b></div></div><div class="o-row"><div><div class="o-tt">Dentist, 3 pm</div><div class="o-mt">30m</div></div><div class="o-rui"><b><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i></i><i></i></b><b><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i></i></b><b><i style="background:#FFD60A"></i><i style="background:#FFD60A"></i><i></i><i></i><i></i></b></div></div><div class="o-row"><div><div class="o-tt">Quarterly review</div><div class="o-mt">30m<span class="o-tag g">Planned</span></div></div><div class="o-rui"><b><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i></i><i></i></b><b><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i></i><i></i><i></i></b><b><i style="background:#FFD60A"></i><i style="background:#FFD60A"></i><i style="background:#FFD60A"></i><i></i><i></i></b></div></div><div class="o-row"><div><div class="o-tt">Fix the login bug</div><div class="o-mt">30m</div></div><div class="o-rui"><b><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i></i></b><b><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i></i></b><b><i style="background:#FFD60A"></i><i style="background:#FFD60A"></i><i></i><i></i><i></i></b></div></div><div class="o-row"><div><div class="o-tt">Call from the school</div><div class="o-mt">30m<span class="o-tag b">Imported</span></div></div><div class="o-rui"><b><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i style="background:#FF9F0A"></i><i></i><i></i></b><b><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i style="background:#FF453A"></i><i></i><i></i></b><b><i style="background:#FFD60A"></i><i></i><i></i><i></i><i></i></b></div></div></div></div></div>
+<p class="soft" style="position:absolute;left:1432px;top:962px;width:400px;text-align:center;font-size:16px">iPhone 17 Pro · iOS Simulator</p>
+<p class="part">Slycora · How I work now</p>
+
+</section>
+<section data-i="7" id="context" class="">
+<h2>What the AI reads, and what it writes.</h2>
+<svg class="conn flow" data-d="0.1" aria-hidden="true" viewBox="0 0 1600 900" style="position:absolute;left:0;top:-64px;width:1920px;height:1080px;overflow:visible"><defs>
+<marker id="c8k" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#1D1D1B" stroke-width="1.6"/></marker>
+<marker id="c8r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#7B68EE" stroke-width="1.6"/></marker>
+<marker id="c8w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#3FA34D" stroke-width="1.6"/></marker>
+<marker id="c8b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10" fill="none" stroke="#D49A00" stroke-width="1.6"/></marker>
+<marker id="c8bs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M10,0 L0,5 L10,10" fill="none" stroke="#D49A00" stroke-width="1.6"/></marker></defs>
+<g fill="none" stroke-width="1.6">
+<path pathLength="1" style="--d:0.2s" d="M800,336 L800,388" stroke="#1D1D1B" marker-end="url(#c8k)"/>
+<path pathLength="1" style="--d:0.45s" d="M436,375 C560,375 560,470 640,470" stroke="#7B68EE" marker-end="url(#c8r)"/>
+<path pathLength="1" style="--d:0.5s" d="M436,500 L640,490" stroke="#7B68EE" marker-end="url(#c8r)"/>
+<path pathLength="1" style="--d:0.55s" d="M436,625 C560,625 560,510 640,510" stroke="#7B68EE" marker-end="url(#c8r)"/>
+<path pathLength="1" style="--d:0.9s" d="M960,460 C1060,460 1060,345 1160,345" stroke="#3FA34D" marker-end="url(#c8w)"/>
+<path pathLength="1" style="--d:0.95s" d="M960,475 C1060,475 1060,445 1160,445" stroke="#3FA34D" marker-end="url(#c8w)"/>
+<path pathLength="1" style="--d:1.0s" d="M960,495 C1060,495 1060,545 1160,545" stroke="#3FA34D" marker-end="url(#c8w)"/>
+<path class="d" style="--d:1.05s" d="M960,510 C1060,510 1060,645 1160,645" stroke="#3FA34D" stroke-dasharray="5 6" marker-end="url(#c8w)"/>
+<path pathLength="1" style="--d:1.35s" d="M560,722 C560,640 700,620 720,572" stroke="#D49A00" marker-start="url(#c8bs)" marker-end="url(#c8b)"/>
+<path pathLength="1" style="--d:1.4s" d="M800,722 L800,576" stroke="#D49A00" marker-start="url(#c8bs)" marker-end="url(#c8b)"/>
+<path pathLength="1" style="--d:1.45s" d="M1040,722 C1040,640 900,620 880,572" stroke="#D49A00" marker-start="url(#c8bs)" marker-end="url(#c8b)"/>
+</g>
+<g font-family="Onest, Arial, sans-serif" font-size="17" font-weight="600"><text x="520" y="350" fill="#7B68EE">reads</text><text x="1040" y="330" fill="#3FA34D">writes</text><text x="1172" y="776" fill="#B07F00">reads and writes</text></g>
+</svg>
+<p style="position:absolute;left:780px;top:296px;width:360px;text-align:center;font-size:30px;font-weight:700;color:#1D1D1B">Me</p>
+<div class="term-win" data-m="zoom" data-d="0.75" style="position:absolute;left:768px;top:406px;width:384px;height:216px"><div class="bar"><i></i><i></i><i></i></div><p style="margin:44px 0 0;text-align:center;color:#fff;font-size:38px;font-weight:700;letter-spacing:-0.5px">Claude Code</p></div>
+<div class="cd in" data-m="zoom" data-d="0.85" style="left:120px;top:338px;width:404px"><b>CLAUDE.md</b>my rules</div>
+<div class="cd in" data-m="zoom" data-d="0.9" style="left:120px;top:488px;width:404px"><b>Knowledge base</b>team decisions, research</div>
+<div class="cd in" data-m="zoom" data-d="0.95" style="left:120px;top:638px;width:404px"><b>The code</b>what is there now</div>
+<div class="cd out" data-m="zoom" data-d="2.2" style="left:1397px;top:302px;width:404px;padding:14px 24px"><b>iOS app</b>Swift</div>
+<div class="cd out" data-m="zoom" data-d="2.25" style="left:1397px;top:422px;width:404px;padding:14px 24px"><b>Android app</b>Kotlin</div>
+<div class="cd out" data-m="zoom" data-d="2.3" style="left:1397px;top:542px;width:404px;padding:14px 24px"><b>Developer document</b>before and after</div>
+<div class="cd out" data-m="zoom" data-d="2.35" style="left:1397px;top:662px;width:404px;padding:14px 24px"><b>Pull request</b>only when I ask</div>
+<div class="cd both" data-m="zoom" data-d="2.9" style="left:528px;top:812px;width:269px;padding:14px 22px"><b>Library</b>design system</div>
+<div class="cd both" data-m="zoom" data-d="2.95" style="left:826px;top:812px;width:269px;padding:14px 22px"><b>Decision log</b>process.md</div>
+<div class="cd both" data-m="zoom" data-d="3.0" style="left:1123px;top:812px;width:269px;padding:14px 22px"><b>Memory</b>lessons learned</div>
+<p class="part" style="top:1010px">Slycora · How I work now</p>
+
+</section>
+<section data-i="8" id="phone" class="">
+<h2>I can do it from my phone.</h2>
+<p style="position:absolute;left:120px;top:186px;width:1100px;font-size:26px">In December, Estonia gets around six hours of daylight. So I set up my phone to make changes and test them in the iOS simulator while out for a walk.</p>
+<div style="position:absolute;left:130px;width:220px;height:440px;box-sizing:border-box;border:6px solid #1D1D1B;border-radius:40px;background:#FFFFFF;overflow:hidden;top:360px"><div style="position:absolute;left:68px;top:12px;width:72px;height:12px;border-radius:6px;background:#1D1D1B"></div><p style="position:absolute;left:20px;top:44px;margin:0;font-size:19px;font-weight:700">Orca</p><div style="position:absolute;right:12px;top:84px;width:164px;box-sizing:border-box;padding:11px 13px;border-radius:16px 16px 4px 16px;background:#9D8CFF"><p style="margin:0;font-size:16px;line-height:1.3;font-weight:700">Make the button bigger</p></div><div style="position:absolute;left:12px;top:172px;width:170px;box-sizing:border-box;padding:11px 13px;border-radius:16px 16px 16px 4px;background:#F2F2EF"><p style="margin:0;font-size:16px;line-height:1.3">Done. It is running in the simulator.</p></div><div style="position:absolute;right:12px;top:290px;width:150px;box-sizing:border-box;padding:11px 13px;border-radius:16px 16px 4px 16px;background:#9D8CFF"><p style="margin:0;font-size:16px;line-height:1.3;font-weight:700">Now the next one</p></div></div>
+<div style="position:absolute;left:420px;width:220px;height:440px;box-sizing:border-box;border:6px solid #1D1D1B;border-radius:40px;background:#FFFFFF;overflow:hidden;top:360px"><div style="position:absolute;left:68px;top:12px;width:72px;height:12px;border-radius:6px;background:#1D1D1B"></div><p style="position:absolute;left:20px;top:44px;margin:0;font-size:19px;font-weight:700">Safari</p><div style="position:absolute;left:14px;top:80px;width:180px;height:330px;box-sizing:border-box;padding:28px 14px;border:3px solid #1D1D1B;border-radius:26px;background:#FFFFFF"><div style="height:10px;width:70px;border-radius:5px;background:#1D1D1B;margin-bottom:14px"></div><div style="height:18px;border-radius:5px;background:#F2F2EF;margin-bottom:9px"></div><div style="height:18px;border-radius:5px;background:#F2F2EF;margin-bottom:9px"></div><div style="height:18px;border-radius:5px;background:#F2F2EF;margin-bottom:60px"></div><div style="height:40px;border-radius:20px;background:#5AC466"></div></div></div>
+<p style="position:absolute;left:110px;width:260px;text-align:center;font-size:22px;font-weight:700;top:820px">Orca mobile</p>
+<p class="soft" style="position:absolute;left:110px;width:260px;text-align:center;font-size:21px;top:858px">I write the change</p>
+<p style="position:absolute;left:400px;width:260px;text-align:center;font-size:22px;font-weight:700;top:820px">Live simulator</p>
+<p class="soft" style="position:absolute;left:400px;width:260px;text-align:center;font-size:21px;top:858px">I test it</p>
+<svg class="conn" aria-hidden="true" style="position:absolute;left:642.0px;top:576.0px;width:476.0px;height:28.0px;overflow:visible;color:#1D1D1B" viewBox="642.0 576.0 476.0 28.0"><line x1="656.0" y1="590.0" x2="1104.0" y2="590.0" stroke="currentColor" stroke-width="3" pathLength="1" marker-end="url(#ah)" marker-start="url(#ahs)"/></svg>
+<p style="position:absolute;width:410px;text-align:center;font-size:22px;font-weight:700;top:538px;left:672px">Tailscale</p>
+<div style="position:absolute;left:1120px;width:680px;height:420px;box-sizing:border-box;border-radius:16px;background:#1D1D1B;top:380px" id="e11-x2rmpb">
+<div style="position:absolute;left:30px;top:26px;width:14px;height:14px;border-radius:7px;background:#FF5A3C"></div><div style="position:absolute;left:54px;top:26px;width:14px;height:14px;border-radius:7px;background:#FFC400"></div><div style="position:absolute;left:78px;top:26px;width:14px;height:14px;border-radius:7px;background:#5AC466"></div>
+<p style="position:absolute;left:32px;top:64px;margin:0;font-size:22px;font-weight:700;color:#FFFFFF">My Mac at home</p>
+<div style="position:absolute;left:32px;top:130px;width:360px;height:250px;box-sizing:border-box;border-radius:14px;background:#9D8CFF;padding:22px 24px"><p style="margin:0;font-size:24px;font-weight:700;color:#1D1D1B">The AI</p><p style="margin:8px 0 0;font-size:21px;color:#1D1D1B;line-height:1.36">changes the code with my rules and our knowledge base, builds the app and opens it in the simulator</p></div>
+<div style="position:absolute;left:420px;top:100px;width:150px;height:290px;box-sizing:border-box;padding:34px 14px;border:5px solid #FFFFFF;border-radius:28px;background:#2E2E2B"><div style="height:10px;width:60px;border-radius:5px;background:#FFFFFF;margin-bottom:12px"></div><div style="height:16px;border-radius:4px;background:#45453F;margin-bottom:8px"></div><div style="height:16px;border-radius:4px;background:#45453F;margin-bottom:8px"></div><div style="height:16px;border-radius:4px;background:#45453F;margin-bottom:50px"></div><div style="height:34px;border-radius:17px;background:#5AC466"></div></div>
+<p style="position:absolute;left:585px;top:210px;width:80px;margin:0;font-size:18px;color:#B5B5AF;line-height:1.3">iOS simu&shy;lator, streamed</p>
+</div>
+<p class="soft" style="position:absolute;left:1120px;width:680px;text-align:center;font-size:21px;top:820px" id="e12-x2rmpb">The Mac does the heavy work.&nbsp;</p>
+<p class="part" id="e18-x2rmpb">Slycora · How I work now</p>
+
+</section>
+<section data-i="9" id="onboard" class="">
+<h2>From research to pull requests in four days.</h2>
+<p style="position:absolute;left:120px;top:186px;width:1300px;box-sizing:border-box;font-size:26px">The new onboarding: 18 screens for iOS and Android, designed, animated and built in code.</p>
+<p style="position:absolute;left:1180px;top:290px;box-sizing:border-box;height:64px;padding:0 28px;border-radius:32px;background:#FFFFFF;font-size:22px;font-weight:700;line-height:64px;white-space:nowrap">iOS PR · 58 files</p>
+<p style="position:absolute;left:1460px;top:290px;box-sizing:border-box;height:64px;padding:0 28px;border-radius:32px;background:#FFFFFF;font-size:22px;font-weight:700;line-height:64px;white-space:nowrap">Android PR · 63 files</p>
+<div data-ob="1" style="position:absolute;left:120px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e5-3a3e28"><div style="width:44px;height:44px;border-radius:22px;background:#FFC400;margin:14px auto 16px"></div><div style="width:80%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:8px"></div><div style="width:60%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:112px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e6-3a3e28"><span class="soft">01</span> Welcome</p><div data-ob="2" style="position:absolute;left:307px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e7-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="height:34px;border-radius:6px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:299px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e8-3a3e28"><span class="soft">02</span> Your name</p><div data-ob="3" style="position:absolute;left:494px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e9-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:14px;border-radius:4px;background:#5AC466;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:14px;border-radius:4px;background:#5AC466;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:486px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e10-3a3e28"><span class="soft">03</span> Personal challenges</p><div data-ob="4" style="position:absolute;left:681px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e11-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="height:34px;border-radius:6px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:673px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e12-3a3e28"><span class="soft">04</span> Personalised feedback</p><div data-ob="5" style="position:absolute;left:868px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e13-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="height:34px;border-radius:6px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:860px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e14-3a3e28"><span class="soft">05</span> Product demo</p><div data-ob="6" style="position:absolute;left:1055px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e15-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:14px;border-radius:4px;background:#5AC466;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:14px;border-radius:4px;background:#5AC466;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1047px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e16-3a3e28"><span class="soft">06</span> Life priorities</p><div data-ob="7" style="position:absolute;left:1242px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e17-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="height:34px;border-radius:6px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1234px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e18-3a3e28"><span class="soft">07</span> Priorities in action</p><div data-ob="8" style="position:absolute;left:1429px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e19-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="display:flex;gap:6px;align-items:flex-end;height:56px;margin-bottom:8px"><div style="flex:1;height:40%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:70%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:100%;border-radius:3px;background:#5AC466"></div><div style="flex:1;height:55%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:30%;border-radius:3px;background:#F2F2EF"></div></div><div style="width:80%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1421px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e20-3a3e28"><span class="soft">08</span> Energy check</p><div data-ob="9" style="position:absolute;left:1616px;top:436px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e21-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="display:flex;gap:6px;align-items:flex-end;height:56px;margin-bottom:8px"><div style="flex:1;height:40%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:70%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:100%;border-radius:3px;background:#5AC466"></div><div style="flex:1;height:55%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:30%;border-radius:3px;background:#F2F2EF"></div></div><div style="width:80%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1608px;top:630px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e22-3a3e28"><span class="soft">09</span> Energy feedback</p><div data-ob="10" style="position:absolute;left:120px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e23-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="display:flex;gap:6px;align-items:flex-end;height:56px;margin-bottom:8px"><div style="flex:1;height:40%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:70%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:100%;border-radius:3px;background:#5AC466"></div><div style="flex:1;height:55%;border-radius:3px;background:#F2F2EF"></div><div style="flex:1;height:30%;border-radius:3px;background:#F2F2EF"></div></div><div style="width:80%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:112px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e24-3a3e28"><span class="soft">10</span> Energy patterns</p><div data-ob="11" style="position:absolute;left:307px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e25-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:14px;border-radius:4px;background:#5AC466;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:14px;border-radius:4px;background:#5AC466;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:299px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e26-3a3e28"><span class="soft">11</span> Daily routine</p><div data-ob="12" style="position:absolute;left:494px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e27-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="height:34px;border-radius:6px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:486px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e28-3a3e28"><span class="soft">12</span> Personal rhythm</p><div data-ob="13" style="position:absolute;left:681px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e29-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:673px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e30-3a3e28"><span class="soft">13</span> Brain dump</p><div data-ob="14" style="position:absolute;left:868px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e31-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:860px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e32-3a3e28"><span class="soft">14</span> Personal plan</p><div data-ob="15" style="position:absolute;left:1055px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e33-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="display:flex;gap:6px;margin-bottom:8px"><div style="width:12px;height:12px;border-radius:6px;background:#5AC466"></div><div style="flex:1;height:12px;border-radius:4px;background:#F2F2EF"></div></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1047px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e34-3a3e28"><span class="soft">15</span> Recommendation</p><div data-ob="16" style="position:absolute;left:1242px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e35-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="height:26px;border:2px solid #1D1D1B;border-radius:6px;margin-bottom:8px;box-sizing:border-box"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:70%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1234px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e36-3a3e28"><span class="soft">16</span> Registration</p><div data-ob="17" style="position:absolute;left:1429px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e37-3a3e28"><div style="width:60%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:12px"></div><div style="height:26px;border:2px solid #1D1D1B;border-radius:6px;margin-bottom:8px;box-sizing:border-box"></div><div style="width:100%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="width:70%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1421px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e38-3a3e28"><span class="soft">17</span> Trial activation</p><div data-ob="18" style="position:absolute;left:1616px;top:698px;width:150px;height:186px;box-sizing:border-box;padding:26px 14px 0;border:4px solid #1D1D1B;border-radius:24px;background:#FFFFFF;overflow:hidden" id="e39-3a3e28"><div style="width:44px;height:44px;border-radius:22px;background:#FFC400;margin:14px auto 16px"></div><div style="width:80%;height:8px;border-radius:4px;background:#1D1D1B;margin-bottom:8px"></div><div style="width:60%;height:12px;border-radius:4px;background:#F2F2EF;margin-bottom:8px"></div><div style="position:absolute;left:14px;right:14px;bottom:14px;height:16px;border-radius:8px;background:#1D1D1B"></div></div><p style="position:absolute;left:1608px;top:892px;width:166px;margin:0;font-size:17px;line-height:1.25;text-align:center" id="e40-3a3e28"><span class="soft">18</span> You are all set</p>
+<p class="part" id="e41-3a3e28">Slycora · How I work now</p>
+
+<p class="soft" style="position:absolute;left:120px;top:372px;width:800px;font-size:20px">Hover over a screen to see it.</p>
+<iframe class="obframe" title="Onboarding screen" aria-hidden="true" tabindex="-1"></iframe>
+</section>
+<section data-i="10" id="session" class="">
+<h2>One afternoon of exploration, in numbers.</h2>
+<p style="position:absolute;left:120px;top:186px;width:1100px;font-size:26px">A 2.5-hour session in code. I document my decisions, the reasons behind them and the options I rule out.</p>
+<div class="box" style="left:120px;top:300px;width:680px;height:620px;padding:0">
+<p style="position:absolute;left:56px;top:48px;width:400px;margin:0;font-size:30px;font-weight:700">One afternoon</p>
+<p class="soft" style="position:absolute;left:424px;top:54px;width:200px;margin:0;font-size:24px;text-align:right">2.5 hours</p>
+<p style="position:absolute;left:56px;top:150px;width:220px;margin:0;font-size:110px;font-weight:900;letter-spacing:-4px;line-height:1">19</p><div style="position:absolute;left:270px;top:187px;width:22px;height:22px;border-radius:11px;background:#5AC466"></div><p class="soft" style="position:absolute;left:306px;top:184px;width:330px;margin:0;font-size:26px;line-height:1.3">commits</p><div style="position:absolute;left:56px;top:282px;width:568px;height:2px;background:#E3E3DF"></div><p style="position:absolute;left:56px;top:310px;width:220px;margin:0;font-size:110px;font-weight:900;letter-spacing:-4px;line-height:1">40</p><div style="position:absolute;left:270px;top:347px;width:22px;height:22px;border-radius:11px;background:#FF5A3C"></div><p class="soft" style="position:absolute;left:306px;top:344px;width:330px;margin:0;font-size:26px;line-height:1.3">changed files</p><div style="position:absolute;left:56px;top:442px;width:568px;height:2px;background:#E3E3DF"></div><p style="position:absolute;left:56px;top:470px;width:220px;margin:0;font-size:110px;font-weight:900;letter-spacing:-4px;line-height:1">6</p><div style="position:absolute;left:270px;top:507px;width:22px;height:22px;border-radius:11px;background:#FFC400"></div><p class="soft" style="position:absolute;left:306px;top:504px;width:330px;margin:0;font-size:26px;line-height:1.3">documented decisions</p>
+</div>
+<div class="box" style="left:840px;top:300px;width:960px;height:620px;padding:0"><div style="position:absolute;left:48px;top:40px;width:864px"><p style="margin:0;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-0.4px">A plus button instead of a text field</p><p style="margin:34px 0 0;font-size:20px;font-weight:700;line-height:1.3">What we saw</p><p style="margin:6px 0 0;font-size:22px;line-height:1.42">In usability tests, people did not find the input field above the tab bar, so they could not add their first task.</p><p style="margin:26px 0 0;font-size:20px;font-weight:700;line-height:1.3">Decision</p><p style="margin:6px 0 0;font-size:22px;line-height:1.42">A black plus in the bottom right opens the field in its place, with the keyboard and microphone. Several tasks at once open a review step, so people fix what the AI misunderstood before saving.</p><p style="margin:26px 0 0;font-size:20px;font-weight:700;line-height:1.3">Options we dropped</p><p style="margin:6px 0 0;font-size:22px;line-height:1.42">Pinning the field to the bottom bar, a clearer placeholder text, a stronger highlight on the field, a tooltip that points to it.</p></div><p class="soft" style="position:absolute;left:48px;bottom:36px;width:864px;margin:0;font-size:20px;font-style:italic">process.md log, November 2026</p></div>
+<p class="part">Slycora · How I work now</p>
+
+</section>
+
+<section data-i="11" id="brief" class="">
+<h2>I start each day with what users did yesterday.</h2>
+<p style="position:absolute;left:120px;top:186px;width:1100px;font-size:26px">At 08:00, a scheduled ChatGPT task I set up collects data from Mixpanel, GitHub, Sentry and our knowledge base.</p>
+<div class="box" style="left:120px;top:316px;width:400px;height:520px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">Product health</p><div style="margin-top:12px;padding:12px 18px;border-radius:12px;background:#F3F3F1"><p style="margin:0;font-size:20px;font-weight:700;line-height:1.2">Acquisition</p><p style="margin:4px 0 0;font-size:18px;line-height:1.35;color:#5c5c58">New and active users</p></div><div style="margin-top:12px;padding:12px 18px;border-radius:12px;background:#F3F3F1"><p style="margin:0;font-size:20px;font-weight:700;line-height:1.2">Activation</p><p style="margin:4px 0 0;font-size:18px;line-height:1.35;color:#5c5c58">Sign-up, onboarding start and end, first independent task</p></div><div style="margin-top:12px;padding:12px 18px;border-radius:12px;background:#F3F3F1"><p style="margin:0;font-size:20px;font-weight:700;line-height:1.2">Retention</p><p style="margin:4px 0 0;font-size:18px;line-height:1.35;color:#5c5c58">D1 and D7 retention</p></div><div style="margin-top:12px;padding:12px 18px;border-radius:12px;background:#F3F3F1"><p style="margin:0;font-size:20px;font-weight:700;line-height:1.2">Monetization</p><p style="margin:4px 0 0;font-size:18px;line-height:1.35;color:#5c5c58">Trials and confirmed paid subscriptions, when available</p></div><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: Mixpanel</p></div>
+<div class="box" style="left:544px;top:316px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">Key observations</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">Daily changes, with facts kept apart from hypotheses.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: All sources</p></div>
+<div class="box" style="left:864px;top:316px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">User feedback</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">New and unresolved feedback from users.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: Knowledge base</p></div>
+<div class="box" style="left:1184px;top:316px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">Technical health</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">Crashes and errors, affected users, and the release in which they occur.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: Sentry</p></div>
+<div class="box" style="left:1504px;top:316px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">My tasks</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">Open issues assigned to me.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: GitHub</p></div>
+<div class="box" style="left:544px;top:586px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">Product updates</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">What has been merged and what has gone live.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: GitHub</p></div>
+<div class="box" style="left:864px;top:586px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">Research insights</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">Research findings that help explain the data. Evidence and confidence levels.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: Knowledge base</p></div>
+<div class="box" style="left:1184px;top:586px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">Ongoing monitoring</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">Changes and experiments we track after release.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: Mixpanel</p></div>
+<div class="box" style="left:1504px;top:586px;width:304px;height:250px;box-sizing:border-box;padding:26px 28px"><p style="margin:0;font-size:24px;font-weight:700;line-height:1.2">Data quality</p><p style="margin:10px 0 0;font-size:20px;line-height:1.38;color:#5c5c58">Known internal and test users excluded where possible. Missing values are never treated as zero.</p><p style="position:absolute;left:28px;bottom:22px;margin:0;font-size:18px;color:#5c5c58">Source: All sources</p></div>
+<p class="part">Slycora · Numbers</p>
+
+</section>
+
+<section data-i="12" id="brief2" class="">
+<h2>How I read the numbers.</h2>
+<p style="position:absolute;left:120px;top:186px;width:1100px;font-size:26px">A shortened example of a real report, with illustrative numbers.</p>
+<div class="box" style="left:120px;top:268px;width:1100px;height:690px;padding:0">
+<p style="position:absolute;left:36px;top:22px;width:500px;font-size:34px;font-weight:700;line-height:1.2;letter-spacing:-1px">Slycora Daily</p>
+<p class="draft" style="position:absolute;left:850px;top:22px;box-sizing:border-box;height:44px;padding:0 20px;border-radius:22px;font-size:20px;font-weight:700;line-height:44px;white-space:nowrap">Illustrative data</p>
+<div style="position:absolute;left:36px;top:84px;width:1028px;height:2px;background:#E3E3DF"></div>
+<p style="position:absolute;left:36px;top:100px;width:1028px;font-size:26px;font-weight:700;line-height:1.2">1. What needs attention</p>
+<p style="position:absolute;left:36px;top:146px;width:1028px;font-size:20px;line-height:1.38"><b>Registrations and onboarding increased.</b> Daily iOS registrations rose from 8 to 12, and onboarding completions rose from 14 to 17. Higher counts do not prove that conversion improved.</p>
+<p style="position:absolute;left:36px;top:228px;width:1028px;font-size:20px;line-height:1.38"><b>First plan generation error continues.</b> Affected users increased from 4 to 7. The error was observed in production on iOS.</p>
+<div style="position:absolute;left:36px;top:318px;width:1028px;height:2px;background:#E3E3DF"></div>
+<p style="position:absolute;left:36px;top:340px;width:700px;font-size:26px;font-weight:700;line-height:1.2">2. Product health, iOS</p>
+<div style="position:absolute;left:36px;top:392px;width:1028px">
+<table style="width:1028px;border-collapse:collapse"><tr><th style="text-align:left;font-size:20px;font-weight:700;line-height:1.3;padding:8px 0;border-bottom:2px solid #D3D3CE">Metric</th><th style="text-align:left;font-size:20px;font-weight:700;line-height:1.3;padding:8px 0;border-bottom:2px solid #D3D3CE">11 Dec.</th><th style="text-align:left;font-size:20px;font-weight:700;line-height:1.3;padding:8px 0;border-bottom:2px solid #D3D3CE">Δ day</th><th style="text-align:left;font-size:20px;font-weight:700;line-height:1.3;padding:8px 0;border-bottom:2px solid #D3D3CE">5–11 Dec.</th><th style="text-align:left;font-size:20px;font-weight:700;line-height:1.3;padding:8px 0;border-bottom:2px solid #D3D3CE">Δ week</th></tr><tr><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">Opened the app</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">86</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+19%</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">421</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+20%</td></tr><tr><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">Registrations</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">12</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+50%</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">64</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+28%</td></tr><tr><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">Started onboarding</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">30</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+20%</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">151</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+26%</td></tr><tr><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">Completed onboarding</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">17</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+21%</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">86</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+23%</td></tr><tr><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">Users who created tasks</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">9</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+29%</td><td style="font-size:20px;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">43</td><td style="font-size:20px;font-weight:700;color:#2E7D3A;line-height:1.3;padding:9px 0;border-bottom:1px solid #E3E3DF">+23%</td></tr></table>
+</div>
+</div>
+<p style="position:absolute;left:1260px;top:268px;width:540px;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-0.6px">How I use the data</p>
+<p style="position:absolute;left:1260px;top:346px;width:540px;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-0.4px"><span style="display:inline-block;width:32px;height:32px;border-radius:16px;background:#FF5A3C;color:#1D1D1B;font-size:16px;font-weight:700;line-height:32px;text-align:center;letter-spacing:0;vertical-align:2px;margin-right:14px">1</span>Understand user behaviour</p><p class="soft" style="position:absolute;left:1260px;top:400px;width:540px;font-size:20px;line-height:1.33">I look beyond registrations and check whether users reach the first meaningful moment in the app.</p>
+<p style="position:absolute;left:1260px;top:534px;width:540px;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-0.4px"><span style="display:inline-block;width:32px;height:32px;border-radius:16px;background:#FF5A3C;color:#1D1D1B;font-size:16px;font-weight:700;line-height:32px;text-align:center;letter-spacing:0;vertical-align:2px;margin-right:14px">2</span>Decide what needs attention</p><p class="soft" style="position:absolute;left:1260px;top:588px;width:540px;font-size:20px;line-height:1.33">A first-plan generation error can stop users from experiencing the core value of Slycora. I connect technical issues to the user journey to understand their impact.</p>
+<p style="position:absolute;left:1260px;top:754px;width:540px;font-size:24px;font-weight:700;line-height:1.2;letter-spacing:-0.4px"><span style="display:inline-block;width:32px;height:32px;border-radius:16px;background:#FF5A3C;color:#1D1D1B;font-size:16px;font-weight:700;line-height:32px;text-align:center;letter-spacing:0;vertical-align:2px;margin-right:14px">3</span>Measure the impact of changes</p><p class="soft" style="position:absolute;left:1260px;top:808px;width:540px;font-size:20px;line-height:1.33">I define success metrics before building and follow them after release to understand whether our decisions were right.</p>
+<p class="part">Slycora · Numbers</p>
+
+</section>
+
+<section data-i="13" id="numbers" class="">
+<h2>From a problem in the data to a shipped fix.</h2>
+<p style="position:absolute;left:120px;top:186px;width:1100px;font-size:26px">Two recent decisions. I found the problem, designed the fix and set up how we measure it.</p>
+<div class="box" style="left:120px;top:272px;width:1680px;height:316px;padding:0"><p style="position:absolute;left:44px;width:300px;margin:0;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-0.5px;top:47px">Show the value before sign-up</p><p style="position:absolute;left:44px;top:240px;box-sizing:border-box;height:44px;padding:0;border:0;color:#1D1D1B;margin:0;font-size:20px;font-weight:400;line-height:40px;white-space:nowrap"><span style="display:inline-block;width:14px;height:14px;border-radius:7px;background:#5AC466;margin-right:12px;vertical-align:1px"></span>Live</p><p style="position:absolute;left:420px;top:26px;box-sizing:border-box;height:44px;padding:0 20px;border-radius:22px;border:2px solid #FF5A3C;color:#1D1D1B;margin:0;font-size:20px;font-weight:700;line-height:40px;white-space:nowrap">The problem</p><p style="position:absolute;left:420px;width:340px;margin:0;font-size:22px;line-height:1.38;top:100px">Users went through onboarding but didn’t understand why they needed the app or what its value was.</p><svg class="conn pill-arrow" aria-hidden="true" style="position:absolute;left:758.0px;top:32.0px;width:80.0px;height:28.0px;overflow:visible;color:#1D1D1B" viewBox="758.0 32.0 80.0 28.0"><line x1="772.0" y1="46.0" x2="824.0" y2="46.0" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg><p style="position:absolute;left:840px;top:26px;box-sizing:border-box;height:44px;padding:0 20px;border-radius:22px;border:2px solid #9D8CFF;color:#1D1D1B;margin:0;font-size:20px;font-weight:700;line-height:40px;white-space:nowrap">My solution</p><p style="position:absolute;left:840px;width:340px;margin:0;font-size:22px;line-height:1.38;top:100px">I redesigned it so people add real tasks and get a personal plan before they sign up. The value comes first.</p><svg class="conn pill-arrow" aria-hidden="true" style="position:absolute;left:1178.0px;top:32.0px;width:80.0px;height:28.0px;overflow:visible;color:#1D1D1B" viewBox="1178.0 32.0 80.0 28.0"><line x1="1192.0" y1="46.0" x2="1244.0" y2="46.0" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg><p style="position:absolute;left:1260px;top:26px;box-sizing:border-box;height:44px;padding:0 20px;border-radius:22px;border:2px solid #5AC466;color:#1D1D1B;margin:0;font-size:20px;font-weight:700;line-height:40px;white-space:nowrap">How we measure it</p><p style="position:absolute;left:1260px;width:340px;margin:0;font-size:22px;line-height:1.38;top:100px">Onboarding completion, first plan generation and first independent task creation, compared with the baseline.</p><div style="position:absolute;left:384px;top:36px;width:2px;height:244px;background:#E3E3DF"></div></div><div class="box" style="left:120px;top:612px;width:1680px;height:316px;padding:0"><p style="position:absolute;left:44px;width:300px;margin:0;font-size:30px;font-weight:700;line-height:1.15;letter-spacing:-0.5px;top:47px">A trial people start on purpose</p><p style="position:absolute;left:44px;top:240px;box-sizing:border-box;height:44px;padding:0;border:0;color:#1D1D1B;margin:0;font-size:20px;font-weight:400;line-height:40px;white-space:nowrap"><span style="display:inline-block;width:14px;height:14px;border-radius:7px;background:#5AC466;margin-right:12px;vertical-align:1px"></span>Live</p><p style="position:absolute;left:420px;top:26px;box-sizing:border-box;height:44px;padding:0 20px;border-radius:22px;border:2px solid #FF5A3C;color:#1D1D1B;margin:0;font-size:20px;font-weight:700;line-height:40px;white-space:nowrap">The problem</p><p style="position:absolute;left:420px;width:340px;margin:0;font-size:22px;line-height:1.38;top:100px">Retention was low with a free trial that started automatically.</p><svg class="conn pill-arrow" aria-hidden="true" style="position:absolute;left:758.0px;top:32.0px;width:80.0px;height:28.0px;overflow:visible;color:#1D1D1B" viewBox="758.0 32.0 80.0 28.0"><line x1="772.0" y1="46.0" x2="824.0" y2="46.0" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg><p style="position:absolute;left:840px;top:26px;box-sizing:border-box;height:44px;padding:0 20px;border-radius:22px;border:2px solid #9D8CFF;color:#1D1D1B;margin:0;font-size:20px;font-weight:700;line-height:40px;white-space:nowrap">My solution</p><p style="position:absolute;left:840px;width:340px;margin:0;font-size:22px;line-height:1.38;top:100px">A trial people choose to start, not one that starts by itself. I designed the flow and the screens.</p><svg class="conn pill-arrow" aria-hidden="true" style="position:absolute;left:1178.0px;top:32.0px;width:80.0px;height:28.0px;overflow:visible;color:#1D1D1B" viewBox="1178.0 32.0 80.0 28.0"><line x1="1192.0" y1="46.0" x2="1244.0" y2="46.0" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg><p style="position:absolute;left:1260px;top:26px;box-sizing:border-box;height:44px;padding:0 20px;border-radius:22px;border:2px solid #5AC466;color:#1D1D1B;margin:0;font-size:20px;font-weight:700;line-height:40px;white-space:nowrap">How we measure it</p><p style="position:absolute;left:1260px;width:340px;margin:0;font-size:22px;line-height:1.38;top:100px">Trial activation, first completed task and D1, D3 and D7 retention, compared with the baseline.</p><div style="position:absolute;left:384px;top:36px;width:2px;height:244px;background:#E3E3DF"></div></div>
+<p class="part">Slycora · Numbers</p>
+
+</section>
+<section data-i="14" id="cover" class="nonum">
+<img src="assets/mcs-globe.png" alt="The mission map from the product: a globe with the orbit of the satellite AstroX-10" style="position:absolute;left:900px;top:110px;width:860px;height:860px;">
+<img src="assets/mcs-notifications.png" alt="Notifications widget with succeeded and failed contacts" style="position:absolute;left:1440px;top:64px;width:420px;height:320px;border-radius:14px;box-shadow:0px 20px 56px rgba(0,0,0,0.14)">
+<img src="assets/mcs-battery-temperature.png" alt="Battery temperature widget, 20 degrees" style="position:absolute;left:800px;top:640px;width:380px;height:197px;border-radius:14px;box-shadow:0px 20px 56px rgba(0,0,0,0.14)">
+<img src="assets/mcs-battery-charge.png" alt="Battery charge widget, 60 percent" style="position:absolute;left:1480px;top:800px;width:380px;height:197px;border-radius:14px;box-shadow:0px 20px 56px rgba(0,0,0,0.14)">
+<h1 style="position:absolute;left:112px;top:96px;width:800px;font-size:184px;letter-spacing:-8px;line-height:1.02;color:#ff5a3c">Spaceit<br>MCS</h1>
+<p style="position:absolute;left:120px;width:640px;top:505px;font-size:26px;font-weight:400;font-style:normal;line-height:1.42;letter-spacing:0;text-transform:none;color:#1d1d1b">Software for running satellite missions</p>
+<p style="position:absolute;left:120px;top:892px;width:560px;color:#1d1d1b"><b>Case 2: Designing complex systems</b><br>Sole product designer, three years</p>
+
+</section>
+
+<section data-i="15" id="problem" class="">
+<h2>One satellite mission, at least six separate tools.</h2>
+<svg class="conn" data-d="0.3" aria-label="Lines from six tools to one operator" style="position:absolute;left:680px;top:290px;width:560px;height:570px" width="560" height="570" viewBox="0 0 560 570"><path pathLength="1" style="--d:0.35s" d="M172,285 C90,285 90,75 0,75" fill="none" stroke="#1D1D1B" stroke-width="2"/><path pathLength="1" style="--d:0.4s" d="M388,285 C470,285 470,75 560,75" fill="none" stroke="#1D1D1B" stroke-width="2"/><path pathLength="1" style="--d:0.45s" d="M172,285 C90,285 90,285 0,285" fill="none" stroke="#1D1D1B" stroke-width="2"/><path pathLength="1" style="--d:0.5s" d="M388,285 C470,285 470,285 560,285" fill="none" stroke="#1D1D1B" stroke-width="2"/><path pathLength="1" style="--d:0.55s" d="M172,285 C90,285 90,495 0,495" fill="none" stroke="#1D1D1B" stroke-width="2"/><path pathLength="1" style="--d:0.6s" d="M388,285 C470,285 470,495 560,495" fill="none" stroke="#1D1D1B" stroke-width="2"/></svg>
+<div class="box" data-d="0.3" style="left:120px;top:290px;width:560px;height:150px"><h3>Custom software</h3><p class="soft" style="font-size:22px;margin-top:6px">Built for a single mission</p></div><div class="box" data-d="0.32" style="left:120px;top:500px;width:560px;height:150px"><h3>Spreadsheets</h3><p class="soft" style="font-size:22px;margin-top:6px">Tracking and reports by hand</p></div><div class="box" data-d="0.34" style="left:120px;top:710px;width:560px;height:150px"><h3>Shared drives</h3><p class="soft" style="font-size:22px;margin-top:6px">Documents in many places</p></div><div class="box" data-d="0.36" style="left:1240px;top:290px;width:560px;height:150px"><h3>Messaging</h3><p class="soft" style="font-size:22px;margin-top:6px">Updates lost between channels</p></div><div class="box" data-d="0.38" style="left:1240px;top:500px;width:560px;height:150px"><h3>Ground stations</h3><p class="soft" style="font-size:22px;margin-top:6px">A separate contract for each network</p></div><div class="box" data-d="0.4" style="left:1240px;top:710px;width:560px;height:150px"><h3>Control room</h3><p class="soft" style="font-size:22px;margin-top:6px">Work tied to one place</p></div>
+<div data-m="zoom" data-d="0.15" style="position:absolute;left:852px;top:467px;width:216px;height:216px;border-radius:108px;background:#1D1D1B"></div>
+<p data-d="0.2" style="position:absolute;left:852px;top:555px;width:216px;color:#F3F3F1;font-weight:700;text-align:center;line-height:1.35">Operator</p>
+<p class="part">Spaceit MCS · Problem</p>
+
+</section>
+
+<section data-i="16" id="why" class="">
+<h2>Why it was a real problem.</h2>
+<p style="position:absolute;left:120px;top:214px;width:600px;font-size:22px;font-weight:500;color:#FF5A3C;line-height:1.3">The problem</p>
+<h3 style="position:absolute;left:120px;top:282px;width:860px">For operators</h3>
+<p style="position:absolute;left:120px;top:326px;width:860px">Slow work by hand, at a moment when mistakes are expensive.</p>
+<div class="box" style="left:120px;top:390px;width:422px;height:210px;padding:28px 30px;background:#FAD978;border-radius:0px"><p style="font-size:22px;font-weight:500;line-height:1.38">“Right now, there’s no queue management, and we do it manually.”</p><p style="font-size:18px;margin-top:16px;color:#574A22">Operator 2</p></div>
+<div class="box" style="left:558px;top:390px;width:422px;height:210px;padding:28px 30px;background:#FAD978;border-radius:0px"><p style="font-size:22px;font-weight:500;line-height:1.38">“There’s no mission log, important events get buried in messages or files.”</p><p style="font-size:18px;margin-top:16px;color:#574A22">Operator 1</p></div>
+<h3 style="position:absolute;left:120px;top:650px;width:860px">For the business</h3>
+<p style="position:absolute;left:120px;top:694px;width:860px">A tool made for one mission can’t be sold to the next customer. High cost of unique development.</p>
+<div style="position:absolute;left:1060px;top:214px;width:2px;height:700px;background:#D3D3CE"></div>
+<p style="position:absolute;left:1120px;top:214px;width:600px;font-size:22px;font-weight:500;color:#FF5A3C;line-height:1.3">The starting point</p>
+<h3 style="position:absolute;left:1120px;top:282px;width:680px">The idea</h3>
+<p style="position:absolute;left:1120px;top:326px;width:680px">One cloud product, sold as a subscription, for many different missions. Estimated mission budget savings around 50%.</p>
+<h3 style="position:absolute;left:1120px;top:490px;width:680px">Where it stood when I joined</h3>
+<p style="position:absolute;left:1120px;top:534px;width:680px">An early engineering version. About half of the planned functions existed only as written requirements.</p>
+<p class="part">Spaceit MCS · Problem</p>
+
+</section>
+
+<section data-i="17" id="limits" class="">
+<h2>The hard part was getting answers.</h2>
+<p style="position:absolute;left:120px;top:200px;width:1100px;font-size:26px">I could only reach a small number of professionals, so a large interview study wasn’t possible.</p>
+
+<svg aria-label="Dokumentide virn ja luup" style="position:absolute;left:120px;top:316px;width:540px;height:310px" width="540" height="310" viewBox="0 0 540 310"><rect width="540" height="310" rx="12" fill="#FFFFFF"/><g transform="translate(218 160) rotate(-9)"><rect x="-77" y="-96" width="154" height="192" rx="12" fill="#FFFFFF" stroke="#1D1D1B" stroke-width="4"/><rect x="-50" y="-60" width="70" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="-34" width="100" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="-8" width="100" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="18" width="80" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="44" width="92" height="9" rx="4.5" fill="#C9C9C3"/></g><g transform="translate(256 150) rotate(5)"><rect x="-77" y="-96" width="154" height="192" rx="12" fill="#FFFFFF" stroke="#1D1D1B" stroke-width="4"/><rect x="-50" y="-60" width="70" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="-34" width="100" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="-8" width="100" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="18" width="80" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="44" width="92" height="9" rx="4.5" fill="#C9C9C3"/></g><g transform="translate(296 158) rotate(0)"><rect x="-77" y="-96" width="154" height="192" rx="12" fill="#FFFFFF" stroke="#1D1D1B" stroke-width="4"/><rect x="-56" y="-38" width="112" height="22" rx="5" fill="#FFC400"/><rect x="-50" y="-62" width="70" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="-32" width="100" height="9" rx="4.5" fill="#1D1D1B"/><rect x="-50" y="-4" width="100" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="22" width="80" height="9" rx="4.5" fill="#C9C9C3"/><rect x="-50" y="48" width="92" height="9" rx="4.5" fill="#C9C9C3"/></g><g transform="translate(372 214)"><circle r="44" fill="#FFFFFF" fill-opacity="0.75" stroke="#1D1D1B" stroke-width="9"/><path d="M31 31 L66 66" stroke="#1D1D1B" stroke-width="14" stroke-linecap="round"/></g></svg>
+<svg aria-label="Kümme inimest" style="position:absolute;left:690px;top:316px;width:640px;height:310px" width="640" height="310" viewBox="0 0 640 310"><rect x="0" y="0" width="640" height="310" rx="12" fill="#FFFFFF"/><clipPath id="lc1"><circle cx="100" cy="104" r="44"/></clipPath><circle cx="100" cy="104" r="44" fill="#FAD978"/><g clip-path="url(#lc1)"><g transform="translate(100 118)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc2"><circle cx="210" cy="104" r="44"/></clipPath><circle cx="210" cy="104" r="44" fill="#CFEBD2"/><g clip-path="url(#lc2)"><g transform="translate(210 118)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc3"><circle cx="320" cy="104" r="44"/></clipPath><circle cx="320" cy="104" r="44" fill="#DCD6FF"/><g clip-path="url(#lc3)"><g transform="translate(320 118)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc4"><circle cx="430" cy="104" r="44"/></clipPath><circle cx="430" cy="104" r="44" fill="#FFD2C7"/><g clip-path="url(#lc4)"><g transform="translate(430 118)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc5"><circle cx="540" cy="104" r="44"/></clipPath><circle cx="540" cy="104" r="44" fill="#E4E4DF"/><g clip-path="url(#lc5)"><g transform="translate(540 118)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc6"><circle cx="100" cy="216" r="44"/></clipPath><circle cx="100" cy="216" r="44" fill="#DCD6FF"/><g clip-path="url(#lc6)"><g transform="translate(100 230)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc7"><circle cx="210" cy="216" r="44"/></clipPath><circle cx="210" cy="216" r="44" fill="#FFD2C7"/><g clip-path="url(#lc7)"><g transform="translate(210 230)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc8"><circle cx="320" cy="216" r="44"/></clipPath><circle cx="320" cy="216" r="44" fill="#E4E4DF"/><g clip-path="url(#lc8)"><g transform="translate(320 230)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc9"><circle cx="430" cy="216" r="44"/></clipPath><circle cx="430" cy="216" r="44" fill="#FAD978"/><g clip-path="url(#lc9)"><g transform="translate(430 230)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><clipPath id="lc10"><circle cx="540" cy="216" r="44"/></clipPath><circle cx="540" cy="216" r="44" fill="#CFEBD2"/><g clip-path="url(#lc10)"><g transform="translate(540 230)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g></svg>
+<svg aria-label="Üks inimene" style="position:absolute;left:1360px;top:316px;width:440px;height:310px" width="440" height="310" viewBox="0 0 440 310"><rect x="0" y="0" width="440" height="310" rx="12" fill="#FFFFFF"/><clipPath id="ad"><circle cx="220" cy="160" r="104"/></clipPath><circle cx="220" cy="160" r="104" fill="#FFC400"/><g clip-path="url(#ad)"><g transform="translate(220 196) scale(2.3)"><circle cx="0" cy="-12" r="15" fill="#1D1D1B"/><path d="M-27 40 V28 A27 27 0 0 1 27 28 V40 Z" fill="#1D1D1B"/></g></g><g transform="translate(318 66)"><path d="M-46 -30 H46 A14 14 0 0 1 60 -16 V14 A14 14 0 0 1 46 28 H-10 L-30 46 L-26 28 H-46 A14 14 0 0 1 -60 14 V-16 A14 14 0 0 1 -46 -30 Z" fill="#1D1D1B"/><circle cx="-22" cy="-1" r="7" fill="#FFFFFF"/><circle cx="0" cy="-1" r="7" fill="#FFFFFF"/><circle cx="22" cy="-1" r="7" fill="#FFFFFF"/></g></svg>
+<p style="position:absolute;left:120px;top:656px;width:540px;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-0.4px">Research</p>
+<p class="soft" style="position:absolute;left:120px;top:694px;width:510px;font-size:22px">Learning the field on my own.</p>
+
+<p style="position:absolute;left:690px;top:656px;width:640px;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-0.4px">About 10 specialists</p>
+<p class="soft" style="position:absolute;left:690px;top:694px;width:610px;font-size:22px">Conversations about how they really work.</p>
+
+<p style="position:absolute;left:1360px;top:656px;width:440px;font-size:28px;font-weight:700;line-height:1.2;letter-spacing:-0.4px">1 advisor</p>
+<p class="soft" style="position:absolute;left:1360px;top:694px;width:410px;font-size:22px">Our Space Systems Advisor, all the way through.</p>
+<p style="position:absolute;left:120px;top:850px;width:1300px"><b style="font-weight:700">Testing had the same limit:</b> few people to test with, and no live satellite to try things on.</p>
+<p class="part">Spaceit MCS · Process</p>
+
+</section>
+
+<section data-i="18" id="research" class="">
+<h2>What operators said shaped the product.</h2>
+<p style="position:absolute;left:120px;top:290px;width:350px;line-height:1.35" id="e2-rfgyq4">Commands are tracked by hand</p>
+<svg class="conn" aria-label="Led to" style="position:absolute;left:120px;top:384px;width:24px;height:50px;overflow:visible;color:#1D1D1B" viewBox="0 0 24 50"><line x1="12" y1="2" x2="12" y2="46" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg>
+<img src="assets/mcs-command-queues.png" alt="Command queues with cancelled, incomplete and live statuses" style="position:absolute;left:120px;top:456px;width:390px;height:300px;border-radius:12px" id="e4-rfgyq4">
+<p style="position:absolute;left:120px;top:782px;width:380px;font-size:32px;font-weight:700;line-height:1.16;letter-spacing:-0.9px" id="e5-rfgyq4">Command queues with a live status</p>
+<p style="position:absolute;left:550px;top:290px;width:350px;line-height:1.35" id="e6-rfgyq4">Events get lost in messages</p>
+<svg class="conn" aria-label="Led to" style="position:absolute;left:550px;top:384px;width:24px;height:50px;overflow:visible;color:#1D1D1B" viewBox="0 0 24 50"><line x1="12" y1="2" x2="12" y2="46" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg>
+<img src="assets/mcs-mission-timeline.png" alt="The mission timeline with events by satellite" style="position:absolute;left:550px;top:456px;width:390px;height:300px;border-radius:12px" id="e8-rfgyq4">
+<p style="position:absolute;left:550px;top:782px;width:380px;font-size:32px;font-weight:700;line-height:1.16;letter-spacing:-0.9px" id="e9-rfgyq4">One mission timeline</p>
+<p style="position:absolute;left:980px;top:290px;width:350px;line-height:1.35" id="e10-rfgyq4">Every mission watches different data</p>
+<svg class="conn" aria-label="Led to" style="position:absolute;left:980px;top:384px;width:24px;height:50px;overflow:visible;color:#1D1D1B" viewBox="0 0 24 50"><line x1="12" y1="2" x2="12" y2="46" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg>
+<img src="assets/mcs-dashboard-widgets.png" alt="A dashboard with memory, photos, battery temperature and charge" style="position:absolute;left:980px;top:456px;width:390px;height:300px;border-radius:12px" id="e12-rfgyq4">
+<p style="position:absolute;left:980px;top:782px;width:380px;font-size:32px;font-weight:700;line-height:1.16;letter-spacing:-0.9px" id="e13-rfgyq4">A dashboard each team builds</p>
+<p style="position:absolute;left:1410px;top:290px;width:350px;line-height:1.35" id="e14-rfgyq4">Alerts must say exactly what failed</p>
+<svg class="conn" aria-label="Led to" style="position:absolute;left:1410px;top:384px;width:24px;height:50px;overflow:visible;color:#1D1D1B" viewBox="0 0 24 50"><line x1="12" y1="2" x2="12" y2="46" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg>
+<img src="assets/mcs-notifications-card.png" alt="Notifications with succeeded and failed contacts" style="position:absolute;left:1410px;top:456px;width:390px;height:300px;border-radius:12px" id="e16-rfgyq4">
+<p style="position:absolute;left:1410px;top:782px;width:380px;font-size:32px;font-weight:700;line-height:1.16;letter-spacing:-0.9px" id="e17-rfgyq4">Alerts built into the same product</p>
+<p class="part" id="e18-rfgyq4">Spaceit MCS · Process</p>
+
+</section>
+
+<section data-i="19" id="testing" class="">
+<svg aria-hidden="true" width="1920" height="1080" viewBox="0 0 1920 1080" style="position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none"><polygon points="100,600 530,250 960,600 530,950" fill="#ECECE9"/><polygon points="960,600 1390,250 1820,600 1390,950" fill="#ECECE9"/></svg>
+<h2>We tested without putting a satellite at risk.</h2>
+<p class="soft" id="e2-1tb2fff" style="position:absolute;left:120px;width:1500px;top:197px">Trying an unfinished workflow in a live operation could cost months of preparation and the satellite itself.</p>
+<div class="box" id="e3-1tb2fff" style="left:120px;width:360px;height:230px;top:406px"><h3>Prototype</h3><p class="soft" style="font-size:22px;margin-top:6px">A workflow the team and the advisor can click through.</p></div><div class="box" id="e4-1tb2fff" style="left:560px;width:360px;height:230px;top:406px"><h3>Simulated mission</h3><p class="soft" style="font-size:22px;margin-top:6px">The workflow runs against a realistic mission scenario.</p></div><div class="box" id="e5-1tb2fff" style="left:1000px;width:360px;height:230px;top:406px"><h3>Expert review</h3><p class="soft" style="font-size:22px;margin-top:6px">Our Space Systems Advisor checks the logic.</p></div>
+<div class="box" id="e6-1tb2fff" style="left:1440px;width:360px;height:230px;background:#1D1D1B;top:406px"><h3 style="color:#F3F3F1">Real missions</h3><p style="font-size:22px;margin-top:6px;color:#D6D6D1">Two satellite missions were run on the platform.</p></div>
+<svg class="conn" aria-label="Then" id="e7-1tb2fff" style="position:absolute;left:488px;top:501px;width:64px;height:40px;overflow:visible;color:#1D1D1B" viewBox="0 0 64 40"><line x1="2" y1="20" x2="60" y2="20" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg><svg class="conn" aria-label="Then" id="e8-1tb2fff" style="position:absolute;left:928px;top:501px;width:64px;height:40px;overflow:visible;color:#1D1D1B" viewBox="0 0 64 40"><line x1="2" y1="20" x2="60" y2="20" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg><svg class="conn" aria-label="Then" id="e9-1tb2fff" style="position:absolute;left:1368px;top:501px;width:64px;height:40px;overflow:visible;color:#1D1D1B" viewBox="0 0 64 40"><line x1="2" y1="20" x2="60" y2="20" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg>
+<svg class="conn" aria-hidden="true" style="position:absolute;left:1166px;top:640px;width:28px;height:112px;overflow:visible;color:#1D1D1B" viewBox="1166 640 28 112"><line x1="1180" y1="652" x2="1180" y2="738" stroke="currentColor" stroke-width="2" pathLength="1"/></svg><svg class="conn" aria-hidden="true" style="position:absolute;left:286px;top:724px;width:908px;height:28px;overflow:visible;color:#1D1D1B" viewBox="286 724 908 28"><line x1="1180" y1="738" x2="300" y2="738" stroke="currentColor" stroke-width="2" pathLength="1"/></svg><svg class="conn" aria-label="After the expert review the workflow goes back to the prototype" style="position:absolute;left:286px;top:640px;width:28px;height:112px;overflow:visible;color:#1D1D1B" viewBox="286 640 28 112"><line x1="300" y1="738" x2="300" y2="656" stroke="currentColor" stroke-width="2" pathLength="1" marker-end="url(#ah)"/></svg>
+<p id="e11-1tb2fff" style="position:absolute;left:300px;width:880px;text-align:center;top:764px">Adjust and repeat</p>
+<canvas class="fx" width="760" height="620" style="left:1240px;top:60px;width:760px;height:620px"></canvas>
+<p class="part" id="e12-1tb2fff">Spaceit MCS · Process</p>
+
+</section>
+
+<section data-i="20" id="result" class="dark">
+<h2>From an early version to a product in use.</h2>
+<p style="position:absolute;left:118px;width:400px;font-size:340px;font-weight:900;line-height:0.8;letter-spacing:-12px;top:352px">2</p>
+<h3 style="position:absolute;left:331px;width:609px;font-size:68px;font-weight:700;font-style:normal;line-height:1.08;letter-spacing:-2.4px;text-transform:none;box-sizing:border-box;top:468px">Real satellite missions supported</h3>
+<div style="position:absolute;left:1043px;bottom:470px;width:760px"><h3 style="margin:0 0 14px">For the team</h3><p style="color:#D6D6D1;margin:0">The front-end developer still uses the design system I built with 280+ components, with no designer on the team.</p></div>
+<div class="line" style="left:120px;top:690px;width:1680px;background:#4A4A46" id="e6-2u1uec"></div>
+<p style="position:absolute;left:120px;top:728px;width:390px;font-size:84px;font-weight:900;line-height:1.1;letter-spacing:-3px" id="e7-2u1uec">280+</p><p style="position:absolute;left:120px;top:836px;width:380px;color:#D6D6D1" id="e8-2u1uec">Screens</p><p style="position:absolute;left:550px;top:728px;width:390px;font-size:84px;font-weight:900;line-height:1.1;letter-spacing:-3px" id="e9-2u1uec">25+</p><p style="position:absolute;left:550px;top:836px;width:380px;color:#D6D6D1" id="e10-2u1uec">Workflows</p><p style="position:absolute;left:980px;top:728px;width:390px;font-size:84px;font-weight:900;line-height:1.1;letter-spacing:-3px" id="e11-2u1uec">21</p><p style="position:absolute;left:980px;top:836px;width:380px;color:#D6D6D1" id="e12-2u1uec">Widget types</p><p style="position:absolute;left:1410px;top:728px;width:390px;font-size:84px;font-weight:900;line-height:1.1;letter-spacing:-3px" id="e13-2u1uec">&gt;50%</p><p style="position:absolute;left:1410px;top:836px;width:380px;color:#D6D6D1" id="e14-2u1uec">Smaller mobile scope, money saved</p>
+<p class="part" id="e15-2u1uec">Spaceit MCS · Result</p>
+
+</section>
+
+<section data-i="21" id="mcsvideo" class="">
+<h2>A command to the satellite, a photo back to Earth.</h2>
+<video poster="assets/mcs-video-poster.png" aria-label="Screen recording: an operator adds commands to the queue and receives a photo from the satellite" style="position:absolute;left:120px;top:214px;width:1280px;height:720px;border-radius:12px" data-src="assets/mcs-walkthrough.mp4" muted loop playsinline preload="none"></video>
+<p data-m="left" style="position:absolute;left:1450px;top:250px;width:350px">1. Add a command to the queue.</p><p data-m="left" style="position:absolute;left:1450px;top:360px;width:350px">2. Watch it being sent, in real time.</p><p data-m="left" style="position:absolute;left:1450px;top:470px;width:350px">3. Open the photo the satellite sent back.</p><p class="soft" style="position:absolute;left:1450px;top:860px;width:350px;font-size:22px">An 18-second video of the working product.</p>
+<p class="part">Spaceit MCS · Product</p>
+
+</section>
+
+<section data-i="22" id="fit" class="">
+<h2>What ESTO asks for, and where I’ve done it.</h2>
+<div class="line" style="background:rgba(255,90,60,.5);left:120px;top:236px;width:1680px"></div><p style="position:absolute;left:120px;top:266px;width:620px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-0.6px">“Take ideas from problem to production”</p><p style="position:absolute;left:800px;top:266px;width:1000px">At Spaceit, I worked on the product from an early engineering version to real satellite missions. At Slycora, I implement changes directly in the app’s codebase.</p><div class="line" style="background:rgba(255,90,60,.5);left:120px;top:406px;width:1680px"></div><p style="position:absolute;left:120px;top:436px;width:620px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-0.6px">“Build with AI every day”</p><p style="position:absolute;left:800px;top:436px;width:1000px">I use Claude Code to design and implement features. The new 18-screen onboarding took four days from research to pull requests for both platforms.</p><div class="line" style="background:rgba(255,90,60,.5);left:120px;top:576px;width:1680px"></div><p style="position:absolute;left:120px;top:606px;width:620px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-0.6px">“Own the numbers”</p><p style="position:absolute;left:800px;top:606px;width:1000px">I built an automated daily brief that combines product analytics, technical issues and user feedback. I define success metrics before building and follow them after release.</p><div class="line" style="background:rgba(255,90,60,.5);left:120px;top:746px;width:1680px"></div><p style="position:absolute;left:120px;top:776px;width:620px;font-size:30px;font-weight:700;line-height:1.2;letter-spacing:-0.6px">“Sweat the details”</p><p style="position:absolute;left:800px;top:776px;width:1000px">I test edge cases and keep asking questions until the product logic makes sense. I turn recurring issues into written rules for AI.</p>
+<p class="part">Why Product Builder</p>
+
+</section>
+<section data-i="23" id="thanks" class="nonum">
+<img src="assets/thank-you.jpg" alt="A white-gloved hand holding a silver tray with a thank you card" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:cover;object-position:50% 50%">
+<p style="position:absolute;left:120px;top:104px;width:1100px;font-size:56px;font-weight:900;line-height:1.15;letter-spacing:-1.4px;color:#ff5a3c">I’m excited to meet the ESTO team,&nbsp;<br>and to show and tell you more.</p>
+<p style="position:absolute;left:120px;top:290px;width:1100px;font-size:28px;line-height:1.3;color:#5C5C58">More cases are in my portfolio: <a href="https://katja.design" target="_blank" rel="noopener">katja.design</a></p>
+<p class="part" id="e4-1wwmmte" style="color:#FFFFFF">Jekaterina Senina</p>
+
+<button class="again" type="button" data-restart><span aria-hidden="true">↺</span>Start over</button>
+</section>
+</div>
+</main>
+<nav class="nav" aria-label="Slides">
+<button type="button" data-prev aria-label="Previous slide">←</button>
+<button type="button" data-next aria-label="Next slide">→</button>
+</nav>
+<div class="hint" id="hint">Use ← → to move between slides</div>
+<script>
+(() => {
+  const stage = document.getElementById('stage');
+  const slides = [...stage.querySelectorAll(':scope > section')];
+  const bar = document.querySelector('.progress i');
+  const hint = document.getElementById('hint');
+  const still = new URLSearchParams(location.search).has('static');
+  if (still) document.documentElement.classList.add('still');
+  const reduce = still || matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.querySelector('.nav'); let navT;
+  const showNav = () => { nav.classList.add('show'); clearTimeout(navT); navT = setTimeout(() => nav.classList.remove('show'), 2200); };
+  addEventListener('mousemove', showNav); showNav();
+  let cur = -1;
+
+  function fit() {
+    const s = Math.min(innerWidth / 1920, innerHeight / 1080);
+    stage.style.transform = `scale(${s}) translate(-50%, -50%)`;
+  }
+  addEventListener('resize', fit); fit();
+
+  // split headline words once
+  function splitWords(el) {
+    const walk = n => {
+      [...n.childNodes].forEach(c => {
+        if (c.nodeType === 3) {
+          const parts = c.textContent.split(/(\s+)/);
+          const frag = document.createDocumentFragment();
+          parts.forEach(p => {
+            if (!p) return;
+            if (/^\s+$/.test(p)) { frag.appendChild(document.createTextNode(p)); return; }
+            const mk = document.createElement('span'); mk.className = 'wm'; const w = document.createElement('span'); w.className = 'w'; w.textContent = p; mk.appendChild(w); frag.appendChild(mk);
+          });
+          c.replaceWith(frag);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    };
+    walk(el);
+  }
+
+  const isNumber = el => /^\s*>?\d+\+?%?\s*$/.test(el.textContent) && parseFloat(getComputedStyle(el).fontSize) >= 80;
+  const isPill = el => { const cs = getComputedStyle(el); return el.tagName === 'P' && parseFloat(cs.borderRadius) >= 20 && parseFloat(cs.height) <= 120 && (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 0); };
+  const isPainted = el => { const cs = getComputedStyle(el); return el.tagName === 'DIV' && (cs.backgroundColor !== 'rgba(0, 0, 0, 0)' || parseFloat(cs.borderTopWidth) > 1) && el.offsetHeight > 120; };
+
+  // prepare each slide: classify children and order them by reading position
+  slides.forEach(sec => {
+    const kids = [...sec.children].filter(k => !k.matches('aside, button.again, button.replay, .obframe, canvas.fx'));
+    const pos = k => { const r = k.getBoundingClientRect(); return [r.top, r.left]; };
+    kids.forEach(k => {
+      if (sec.id === 'context' && k.tagName !== 'H2' && !k.classList.contains('part') && !k.matches('svg.conn')) return;
+      k.classList.add('m');
+      if (k.dataset.m) k.classList.add('m-' + k.dataset.m);
+      else if ((k.tagName === 'IMG' || k.tagName === 'VIDEO') && k.offsetWidth >= 1900) k.classList.add('m-bg');
+      else if (k.tagName === 'IMG' && sec.id === 'intro') k.classList.add('m-wipe');
+      else if (k.tagName === 'IMG' || k.tagName === 'VIDEO') k.classList.add('m-img');
+      else if (k.matches('h1')) { k.classList.add('m-words'); splitWords(k); }
+      else if (k.classList.contains('line')) k.classList.add('m-line');
+      else if (k.matches('svg.conn')) k.classList.add('m-conn');
+      else if (k.classList.contains('tag') || isPill(k)) k.classList.add('m-pop');
+      else if (k.classList.contains('box') || isPainted(k)) k.classList.add('m-box');
+      if (isNumber(k)) k.dataset.count = k.textContent.trim();
+      // children inside boxes get their own small stagger
+      if (k.classList.contains('m-box')) k.querySelectorAll('p').forEach(c => { if (isNumber(c)) c.dataset.count = c.textContent.trim(); });
+      if (false) {
+        [...k.children].forEach(c => {
+          if (c.tagName === 'IMG') c.classList.add('m', 'm-img');
+          else if (c.classList.contains('conn') || c.tagName === 'svg') c.classList.add('m', 'm-conn');
+          else if (isPill(c)) c.classList.add('m', 'm-pop');
+          else if (c.querySelector('table')) c.querySelectorAll('tr').forEach(tr => tr.classList.add('m', 'm-row'));
+          else c.classList.add('m');
+          if (isNumber(c)) c.dataset.count = c.textContent.trim();
+        });
+      }
+    });
+    sec._order = kids;
+  });
+
+  // slide 10: the live onboarding screen from the design library on hover
+  document.querySelectorAll('#onboard').forEach(sec => {
+    const fr = sec.querySelector('.obframe');
+    sec.querySelectorAll('[data-ob]').forEach(th => {
+      th.addEventListener('mouseenter', () => {
+        fr.src = 'assets/onboarding/live.html#' + th.dataset.ob;
+        const x = Math.min(Math.max(th.offsetLeft + th.offsetWidth / 2 - 162, 40), 1920 - 400);
+        fr.style.left = x + 'px'; fr.style.top = '120px'; fr.classList.add('on');
+      });
+      th.addEventListener('mouseleave', () => fr.classList.remove('on'));
+    });
+  });
+  // arrowheads drawn as their own shapes, so they appear when the line arrives
+  document.querySelectorAll('svg.conn:not(.flow)').forEach(svg => {
+    svg.querySelectorAll('path[pathLength]').forEach(p => {
+      const ends = []; if (p.getAttribute('marker-end')) ends.push(1); if (p.getAttribute('marker-start')) ends.push(0);
+      if (!ends.length) return;
+      const L = p.getTotalLength(), d0 = parseFloat(p.style.getPropertyValue('--d')) || parseFloat(svg.dataset.d) || 0;
+      const sw = parseFloat(p.getAttribute('stroke-width')) || 2, sz = sw * 5.4;
+      ends.forEach(e => {
+        const a = p.getPointAtLength(e ? L : 0), b = p.getPointAtLength(e ? L - 3 : 3);
+        const ang = Math.atan2(a.y - b.y, a.x - b.x) * 180 / Math.PI;
+        const h = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        h.setAttribute('d', `M${-sz},${-sz * .56} L0,0 L${-sz},${sz * .56}`);
+        h.setAttribute('fill', 'none'); h.setAttribute('stroke', p.getAttribute('stroke')); h.setAttribute('stroke-width', sw);
+        h.setAttribute('transform', `translate(${a.x} ${a.y}) rotate(${ang})`);
+        h.classList.add('ah'); h.style.setProperty('--d', (d0 + (e ? .8 : .15)) + 's');
+        p.parentNode.appendChild(h);
+      });
+      p.removeAttribute('marker-end'); p.removeAttribute('marker-start');
+    });
+  });
+  // slide 8: small dots keep travelling along the arrows
+  document.querySelectorAll('svg.flow').forEach(svg => {
+    const g = document.createElementNS('http://www.w3.org/2000/svg', 'g'); g.classList.add('flowdots');
+    svg.querySelectorAll('path[d]').forEach((p, i) => {
+      if (p.classList.contains('ah') || !p.getAttribute('stroke') || p.closest('marker')) return;
+      const both = p.getAttribute('stroke') === '#D49A00';
+      (both ? [0, 1] : [0]).forEach(back => {
+        const c = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+        c.setAttribute('r', 4); c.setAttribute('fill', p.getAttribute('stroke'));
+        const am = document.createElementNS('http://www.w3.org/2000/svg', 'animateMotion');
+        am.setAttribute('dur', '2.6s'); am.setAttribute('repeatCount', 'indefinite'); am.setAttribute('begin', (-(i * .37 + back * 1.3)) + 's');
+        am.setAttribute('path', p.getAttribute('d'));
+        if (back) { am.setAttribute('keyPoints', '1;0'); am.setAttribute('keyTimes', '0;1'); am.setAttribute('calcMode', 'linear'); }
+        c.appendChild(am); g.appendChild(c);
+      });
+    });
+    svg.appendChild(g);
+  });
+  // slide 5: the recordings play one after another
+  document.querySelectorAll('video[data-list]').forEach(v => {
+    const list = v.dataset.list.split(','); let i = 0;
+    v.addEventListener('ended', () => { i = (i + 1) % list.length; v.src = list[i]; v.play().catch(() => {}); });
+    v._reset = () => { i = 0; if (!v.src.endsWith(list[0])) v.src = list[0]; };
+    const rb = v.closest('section').querySelector('.replay');
+    if (rb) rb.addEventListener('click', () => { v._reset(); v.currentTime = 0; v.play().catch(() => {}); });
+  });
+  // slide 7: the session plays as in the December talk
+  const PROMPT = 'braindump: a white card for every task. icon tile on the left, the time under the title, tags in their own row, scores stay on the right. in focus mode no cards.';
+  let heroT = [];
+  function hero(sec, now) {
+    heroT.forEach(clearTimeout); heroT = [];
+    const lines = [...sec.querySelectorAll('.term-win .ln')], typed = sec.querySelector('.typed'), oldv = sec.querySelector('.oldv');
+    if (now) { lines.forEach(l => l.classList.add('v')); typed.textContent = PROMPT; oldv.style.opacity = 0; return; }
+    lines.forEach(l => l.classList.remove('v')); typed.textContent = ''; oldv.style.opacity = 1;
+    const at = (ms, fn) => heroT.push(setTimeout(fn, ms));
+    const pi = lines.findIndex(l => l.dataset.type), bi = lines.findIndex(l => l.textContent.includes('xcodebuild'));
+    let t = 300;
+    lines.slice(0, pi + 1).forEach(l => at(t, () => l.classList.add('v')));
+    for (let k = 1; k <= PROMPT.length; k++) { t += 9; at(t, () => (typed.textContent = PROMPT.slice(0, k))); }
+    t += 300;
+    lines.slice(pi + 1).forEach((l, k) => {
+      const idx = pi + 1 + k;
+      t += l.textContent.trim() ? 190 : 60;
+      if (idx === bi + 1) t += 500;
+      at(t, () => l.classList.add('v'));
+      if (idx === bi + 2) at(t + 400, () => (oldv.style.opacity = 0));
+    });
+  }
+  // slide 20: a small salute over Real missions
+  function salute(cv) {
+    const ctx = cv.getContext('2d'), W = cv.width, H = cv.height;
+    const cols = ['#FF5A3C', '#FFC400', '#5AC466', '#9D8CFF', '#7CD5E3'];
+    const rockets = [], sparks = []; let t0 = performance.now();
+    [[0, 270, 330], [300, 470, 300], [620, 360, 270], [900, 520, 360], [1150, 240, 380]].forEach(([ms, x, y]) => rockets.push({ at: ms, x0: x, x, y, y0: y + 70, c: cols[rockets.length % cols.length], done: false }));
+    const step = now => {
+      const el = now - t0; ctx.clearRect(0, 0, W, H);
+      rockets.forEach(r => {
+        const p = (el - r.at) / 220;
+        if (p < 0 || r.done) return;
+        if (p >= 1) { r.done = true; for (let i = 0; i < 46; i++) { const a = Math.PI * 2 * i / 46, v = 1.2 + Math.random() * 1.6; sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: 1, c: Math.random() < .25 ? '#FFFFFF' : r.c }); } return; }
+        const e = 1 - Math.pow(1 - p, 2), x = r.x0 + (r.x - r.x0) * e, y = r.y0 + (r.y - r.y0) * e;
+        ctx.strokeStyle = r.c; ctx.lineWidth = 3; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y + 14); ctx.stroke();
+      });
+      sparks.forEach(s => { s.x += s.vx; s.y += s.vy; s.vy += .03; s.vx *= .97; s.vy *= .97; s.life -= .016; });
+      for (let i = sparks.length - 1; i >= 0; i--) if (sparks[i].life <= 0) sparks.splice(i, 1);
+      sparks.forEach(s => { ctx.globalAlpha = Math.max(0, s.life); ctx.fillStyle = s.c; ctx.beginPath(); ctx.arc(s.x, s.y, 3.2, 0, 7); ctx.fill(); });
+      ctx.globalAlpha = 1;
+      if (el < 3600) requestAnimationFrame(step); else ctx.clearRect(0, 0, W, H);
+    };
+    requestAnimationFrame(step);
+  }
+  let saluteT;
+  document.querySelectorAll('#testing').forEach(sec => {
+    const box = [...sec.querySelectorAll('.box')].pop(), cv = sec.querySelector('canvas.fx');
+    box.addEventListener('mouseenter', () => salute(cv));
+  });
+
+  // slide 14: arrows run from one pill to the next
+  function pillArrows() {
+    document.querySelectorAll('#numbers .box').forEach(box => {
+      const pills = [...box.children].filter(p => p.tagName === 'P' && p.style.top === '26px').sort((a, b) => a.offsetLeft - b.offsetLeft);
+      const arrows = [...box.querySelectorAll('svg.pill-arrow')].sort((a, b) => parseFloat(a.style.left) - parseFloat(b.style.left));
+      arrows.forEach((svg, i) => {
+        const a = pills[i], b = pills[i + 1]; if (!a || !b) return;
+        const x1 = a.offsetLeft + a.offsetWidth + 14, x2 = b.offsetLeft - 14, y = a.offsetTop + a.offsetHeight / 2;
+        svg.style.left = x1 + 'px'; svg.style.top = (y - 14) + 'px'; svg.style.width = (x2 - x1) + 'px'; svg.style.height = '28px';
+        svg.setAttribute('viewBox', `0 0 ${x2 - x1} 28`);
+        const ln = svg.querySelector('line'); ln.setAttribute('x1', 0); ln.setAttribute('y1', 14); ln.setAttribute('x2', x2 - x1 - 2); ln.setAttribute('y2', 14);
+      });
+    });
+  }
+  pillArrows();
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(pillArrows);
+
+  function timeline(sec) {
+    // order by visual position; stagger, capped so the slide settles within ~1.3s
+    const kids = sec._order.slice().sort((a, b) => {
+      const ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect();
+      return (Math.round(ra.top / 40) - Math.round(rb.top / 40)) || (ra.left - rb.left);
+    });
+    let t = 0.08;
+    kids.forEach((k, i) => {
+      const d = k.dataset.d ? +k.dataset.d : Math.min(t, 0.6);
+      k.style.setProperty('--d', d + 's');
+      if (k.classList.contains('m-words')) {
+        k.querySelectorAll('.w').forEach((w, j) => w.style.setProperty('--d', (d + j * 0.12) + 's'));
+      }
+      let inner = d + 0.18;
+      k.querySelectorAll(':scope > .m, tr.m').forEach((c, j) => { c.style.setProperty('--d', (inner + j * 0.06) + 's'); });
+      t += k.classList.contains('part') ? 0 : 0.05;
+    });
+  }
+
+  function countUp(sec) {
+    sec.querySelectorAll('[data-count]').forEach(el => {
+      const txt = el.dataset.count; const m = txt.match(/^(\D*)(\d+)(.*)$/); if (!m) return;
+      const pre = m[1], end = +m[2], suf = m[3];
+      if (reduce) { el.textContent = txt; return; }
+      const delay = (parseFloat(getComputedStyle(el).getPropertyValue('--d')) || 0) * 1000;
+      el.textContent = pre + '0' + suf;
+      const t0 = performance.now() + delay, dur = 1100;
+      const step = now => {
+        const p = Math.min(1, Math.max(0, (now - t0) / dur));
+        const e = 1 - Math.pow(1 - p, 3);
+        el.textContent = pre + Math.round(end * e) + suf;
+        if (p < 1) requestAnimationFrame(step);
+      };
+      requestAnimationFrame(step);
+    });
+  }
+
+  function go(n, push = true) {
+    n = Math.max(0, Math.min(slides.length - 1, n));
+    if (n === cur) return;
+    const dir = n > cur ? 1 : -1;
+    slides.forEach((s, i) => {
+      s.classList.toggle('is-active', i === n);
+      s.classList.toggle('is-left', i < n);
+      if (i !== n) { s.classList.remove('play'); s.querySelectorAll('video').forEach(v => v.pause()); s.setAttribute('aria-hidden', 'true'); }
+    });
+    const sec = slides[n];
+    sec.removeAttribute('aria-hidden');
+    timeline(sec);
+    void sec.offsetWidth;
+    sec.classList.add('play');
+    countUp(sec);
+    heroT.forEach(clearTimeout); clearTimeout(saluteT);
+    if (sec.id === 'workspace') hero(sec, reduce);
+    if (sec.id === 'testing' && !reduce) saluteT = setTimeout(() => salute(sec.querySelector('canvas.fx')), 1500);
+    if (sec.id === 'onboard') { const fr = sec.querySelector('.obframe'); if (!fr.src) fr.src = 'assets/onboarding/live.html#1'; }
+    sec.querySelectorAll('video').forEach(v => { if (v._reset) v._reset(); if (!v.src && v.dataset.src) v.src = v.dataset.src; v.currentTime = 0; v.play().catch(() => {}); });
+    cur = n;
+    bar.style.width = ((n + 1) / slides.length * 100) + '%';
+    document.querySelector('[data-prev]').disabled = n === 0;
+    document.querySelector('[data-next]').disabled = n === slides.length - 1;
+    if (n > 0) hint.classList.add('gone');
+  }
+
+  addEventListener('keydown', e => {
+    if (e.target.closest && e.target.closest('button, a') && (e.key === ' ' || e.key === 'Enter')) return;
+    if (['ArrowRight', 'PageDown', ' ', 'ArrowDown'].includes(e.key)) { e.preventDefault(); go(cur + 1); }
+    else if (['ArrowLeft', 'PageUp', 'ArrowUp'].includes(e.key)) { e.preventDefault(); go(cur - 1); }
+    else if (e.key === 'Home') go(0);
+    else if (e.key === 'End') go(slides.length - 1);
+  });
+  document.querySelector('[data-prev]').addEventListener('click', () => go(cur - 1));
+  document.querySelector('[data-next]').addEventListener('click', () => go(cur + 1));
+  document.querySelectorAll('[data-restart]').forEach(b => b.addEventListener('click', () => go(0)));
+
+  let sx = null, sy = null;
+  addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  addEventListener('touchend', e => {
+    if (sx === null) return;
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+    sx = null;
+  });
+
+  const start = still ? parseInt(location.hash.slice(1), 10) : 0;
+  if (!still && location.hash) history.replaceState(null, '', location.pathname + location.search);
+  // start only when fonts and the first images are ready, then give the browser two quiet frames
+  const boot = () => { if (cur < 0) go(start ? start - 1 : 0, false); };
+  const firstImgs = [...slides[start ? start - 1 : 0].querySelectorAll('img')].map(i => i.decode ? i.decode().catch(() => {}) : Promise.resolve());
+  Promise.all([document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(), ...firstImgs])
+    .then(() => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(boot, still ? 0 : 120))));
+  setTimeout(boot, 2500);
+  setTimeout(() => hint.classList.add('gone'), 6000);
+})();
+</script>
+</body>
+</html>
